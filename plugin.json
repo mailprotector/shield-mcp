@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "shield",
+  "version": "0.1.0",
+  "description": "TODO: one line from the Listing copy to-do",
+  "author": {
+    "name": "Mailprotector",
+    "url": "TODO"
+  },
+  "homepage": "TODO",
+  "repository": "https://github.com/mailprotector/shield-mcp",
+  "license": "TODO",
+  "keywords": ["email", "security", "phishing", "spam"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Shield",
+        "shortDescription": "TODO: Listing copy",
+        "longDescription": "TODO: Listing copy",
+        "developerName": "Mailprotector",
+        "category": "TODO: from OpenAI's category list",
+        "capabilities": [],
+        "websiteURL": "TODO",
+        "privacyPolicyURL": "TODO",
+        "termsOfServiceURL": "TODO",
+        "defaultPrompt": [
+          "What's in my Security Briefing?",
+          "Why did Shield hold the email from ...?",
+          "Find the invoice ... sent me last week"
+        ],
+        "brandColor": "TODO",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

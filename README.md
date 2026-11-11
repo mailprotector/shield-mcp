@@ -1,0 +1,90 @@
+# Shield for ChatGPT and Claude
+
+Shield by Mailprotector reads every email on its way to you and decides what to do with it:
+deliver it, file it as junk, or hold it in Jail when it looks dangerous. This plugin connects
+ChatGPT or Claude to your Shield account, so you can ask an assistant what Shield filtered, why
+an email was held, and have it act on your mail and senders the way you would in Shield.
+
+You need a Shield account to use it. The plugin contains no Shield code and no credentials.
+
+## Status
+
+In development. The plugin isn't listed in ChatGPT's or Claude's directory yet, and some of the
+tools below are still being released. Install steps, the license and a link to the privacy
+policy will be added before the first listing.
+
+## What's in the plugin
+
+- **A connection to Shield's MCP server** at `https://mcp.shield.security/mcp`. You sign in to
+  Shield in your browser and approve what the assistant may do. Nothing is installed on your
+  computer.
+- **One skill**, [`skills/shield/SKILL.md`](skills/shield/SKILL.md). It explains Shield's terms
+  to the assistant and how to handle common requests with Shield's tools.
+
+## What you can ask
+
+- "What's in my Security Briefing?"
+- "Why did Shield hold the email from Acme, and is it safe?"
+- "Release that one." / "Move those three to junk."
+- "Trust this sender." / "Silence them." / "Unsubscribe me."
+- "Find the invoice Dana sent me last week."
+- "Is Shield holding anything I sent?"
+- "Send my briefing notifications at 8 and 4 on weekdays."
+
+## What the assistant can do
+
+The assistant works only on the mail and preferences of the person who connected the account.
+
+| Tool | What it does | Changes anything? |
+| --- | --- | --- |
+| `profile_show` | Shows the account the connection acts as and what it may do | No |
+| `security_briefing_list` | Lists the mail in your Security Briefing: received mail, or sent mail Shield is holding | No |
+| `xray_show` | Shows Shield's findings on one email: checks, decision, links, files, headers, timeline | No |
+| `spotlight_search` | Searches your received and sent mail | No |
+| `security_briefing_preferences_show` | Shows your Security Briefing preferences | No |
+| `security_briefing_review` | Marks emails in the briefing reviewed | Yes |
+| `security_briefing_move` | Moves emails, or releases them from Jail | Yes |
+| `security_briefing_trust_sender` | Trusts a sender, so their mail is delivered | Yes |
+| `security_briefing_silence_sender` | Silences a sender, so their mail stays out of your inbox | Yes |
+| `security_briefing_unsubscribe` | Sends the sender's own one-click unsubscribe request | Yes, and it contacts the sender |
+| `security_briefing_resolve_held` | Delivers or discards mail you sent that Shield is holding | Yes |
+| `security_briefing_preferences_update` | Changes your Security Briefing preferences | Yes |
+
+The skill tells the assistant to say what a change will affect and wait for your yes before it
+makes one.
+
+## Permissions
+
+When you connect, Shield shows which of these the assistant is asking for, and you approve them:
+
+| Permission | Allows |
+| --- | --- |
+| `email:read` | Listing, searching and reading Shield's findings on your mail |
+| `email:write` | Moving and releasing mail, changing senders, unsubscribing |
+| `preferences:read` | Reading your Security Briefing preferences |
+| `preferences:write` | Changing them |
+
+Delivering held sent mail also needs a connection you approved with MFA. Releasing a high-risk
+email from Jail can need an administrator's approval, as it does in Shield.
+
+You can disconnect an assistant at any time under Connected apps on the Security page in Shield.
+
+## Your data
+
+The plugin sends requests only to `https://mcp.shield.security`. The assistant receives what the
+tools return about your own mail: senders, recipients, subjects, a preview of each email,
+Shield's findings and, when asked for, links, file names and headers. No tool returns an email's
+full body or the contents of an attached file. `security_briefing_unsubscribe` makes Shield send
+an unsubscribe request to an address the sender published in the email.
+
+## Repository layout
+
+| Path | For |
+| --- | --- |
+| `skills/shield/SKILL.md` | The skill, used by both assistants |
+| `.claude-plugin/plugin.json`, `.mcp.json` | Claude's plugin manifest and MCP server config |
+| `plugin.json`, `mcp.json` | ChatGPT's plugin manifest and MCP server config |
+
+## Support
+
+https://support.mailprotector.com/hc/en-us

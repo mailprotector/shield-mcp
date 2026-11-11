@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "shield": {
+      "type": "streamable-http",
+      "url": "https://mcp.shield.security/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "cimd"
+            },
+            "baseScopes": ["email:read", "email:write", "preferences:read", "preferences:write"]
+          }
+        }
+      }
+    }
+  }
+}

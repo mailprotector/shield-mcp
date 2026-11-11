@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "shield": {
+      "type": "http",
+      "url": "https://mcp.shield.security/mcp"
+    }
+  }
+}

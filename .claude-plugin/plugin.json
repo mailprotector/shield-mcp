@@ -1,0 +1,19 @@
+{
+  "name": "shield",
+  "displayName": "Shield",
+  "version": "0.1.0",
+  "description": "TODO: one line from the Listing copy to-do",
+  "author": {
+    "name": "Mailprotector",
+    "url": "TODO"
+  },
+  "homepage": "TODO",
+  "repository": "https://github.com/mailprotector/shield-mcp",
+  "license": "TODO",
+  "keywords": ["email", "security", "phishing", "spam"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "TODO",
+  "supportUrl": "https://support.mailprotector.com/hc/en-us",
+  "privacyPolicyUrl": "TODO",
+  "termsOfServiceUrl": "TODO"
+}
