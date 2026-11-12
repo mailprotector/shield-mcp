@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "shield",
+  "name": "mailprotector-shield",
   "version": "0.1.0",
   "description": "TODO: one line from the Listing copy to-do",
   "author": {
