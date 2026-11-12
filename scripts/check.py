@@ -28,6 +28,10 @@ INTERFACE_LIMITS = {'displayName': 30, 'shortDescription': 30, 'longDescription'
 INTERFACE_REQUIRED = ['displayName', 'shortDescription', 'longDescription', 'developerName', 'category',
                       'websiteURL', 'supportURL', 'privacyPolicyURL', 'termsOfServiceURL']
 IMAGE_FIELDS = ['composerIcon', 'composerIconDark', 'logo', 'logoDark']
+# OpenAI shows each brand color on this background and asks for at least 2:1 contrast with it.
+BRAND_COLOR_BACKGROUNDS = {'brandColor': '#FFFFFF', 'brandColorDark': '#212121'}
+MIN_BRAND_CONTRAST = 2.0
+HEX_COLOR = re.compile(r'^#[0-9A-Fa-f]{6}$')
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 MIN_README_WORDS = 40
 
@@ -99,7 +103,28 @@ def check_interface(openai):
     for prompt in prompts:
         if len(prompt) > 128:
             fail(f'{OPENAI_MANIFEST}: a defaultPrompt is {len(prompt)} characters, and the limit is 128')
+    for field, background in BRAND_COLOR_BACKGROUNDS.items():
+        color = interface.get(field)
+        if color is None or placeholder(color):
+            continue
+        if not HEX_COLOR.match(color):
+            fail(f'{OPENAI_MANIFEST}: {field} must be in the form #RRGGBB')
+        elif contrast(color, background) < MIN_BRAND_CONTRAST:
+            fail(f'{OPENAI_MANIFEST}: {field} {color} has {contrast(color, background):.2f}:1 contrast against '
+                 f'{background}, and OpenAI asks for at least 2:1')
     return interface
+
+
+def luminance(color):
+    """Relative luminance of a #RRGGBB color, as WCAG defines it."""
+    channels = [int(color[index:index + 2], 16) / 255 for index in (1, 3, 5)]
+    linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+def contrast(first, second):
+    lighter, darker = sorted((luminance(first), luminance(second)), reverse=True)
+    return (lighter + 0.05) / (darker + 0.05)
 
 
 def server_urls(path, config):
