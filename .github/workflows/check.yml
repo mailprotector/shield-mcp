@@ -1,0 +1,21 @@
+# Check: on every pull request and every push to main, confirm the plugin's files are in the
+# form the ChatGPT and Claude directories accept. Uses no secrets, and its token can only read.
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the plugin's files
+        run: python3 scripts/check.py

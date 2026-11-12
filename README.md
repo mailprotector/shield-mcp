@@ -84,6 +84,12 @@ an unsubscribe request to an address the sender published in the email.
 | `skills/shield/SKILL.md` | The skill, used by both assistants |
 | `.claude-plugin/plugin.json`, `.mcp.json` | Claude's plugin manifest and MCP server config |
 | `plugin.json`, `mcp.json` | ChatGPT's plugin manifest and MCP server config |
+| `scripts/check.py` | Checks these files against what the two directories accept |
+| `scripts/build_zip.py` | Builds the zip that is uploaded to ChatGPT's directory |
+
+Every pull request runs `python3 scripts/check.py`. A version tag such as `v1.0.0` runs
+`python3 scripts/check.py --release`, builds the zip and attaches it to a GitHub Release with its
+SHA-256 checksum. Both scripts need only Python 3 and run the same way on your own computer.
 
 ## Support
 
