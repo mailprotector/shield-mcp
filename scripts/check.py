@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+"""Checks the plugin's files against what the ChatGPT and Claude directories accept.
+
+The Check workflow runs it on every pull request. The Release workflow runs it with --release,
+which adds the checks a package must pass before it is uploaded: nothing left as TODO, every
+listing field filled in, every referenced image present, and the tag matching the version.
+
+Standard library only, so it runs on a GitHub-hosted runner and on a laptop with no install.
+"""
+
+import argparse
+import json
+import re
+import struct
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CLAUDE_MANIFEST = '.claude-plugin/plugin.json'
+CLAUDE_MCP = '.mcp.json'
+OPENAI_MANIFEST = 'plugin.json'
+OPENAI_MCP = 'mcp.json'
+
+NAME = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$')
+SEMVER = re.compile(r'^\d+\.\d+\.\d+$')
+# OpenAI's limits on the listing fields under extensions["com.openai"].interface.
+INTERFACE_LIMITS = {'displayName': 30, 'shortDescription': 30, 'longDescription': 4000, 'developerName': 80}
+INTERFACE_REQUIRED = ['displayName', 'shortDescription', 'longDescription', 'developerName', 'category',
+                      'websiteURL', 'supportURL', 'privacyPolicyURL', 'termsOfServiceURL']
+IMAGE_FIELDS = ['composerIcon', 'composerIconDark', 'logo', 'logoDark']
+MAX_IMAGE_BYTES = 5 * 1024 * 1024
+MIN_README_WORDS = 40
+
+errors = []
+
+
+def fail(message):
+    errors.append(message)
+
+
+def load(path):
+    try:
+        return json.loads((ROOT / path).read_text(encoding='utf-8'))
+    except FileNotFoundError:
+        fail(f'{path}: missing')
+    except json.JSONDecodeError as error:
+        fail(f'{path}: not valid JSON ({error})')
+    return {}
+
+
+def placeholder(value):
+    return isinstance(value, str) and (value.strip() == '' or value.startswith('TODO'))
+
+
+def walk(value, path=''):
+    """Yields (path, value) for every string, number and boolean in a JSON document."""
+    if isinstance(value, dict):
+        for key, child in value.items():
+            yield from walk(child, f'{path}.{key}' if path else key)
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            yield from walk(child, f'{path}[{index}]')
+    else:
+        yield path, value
+
+
+def check_identity(claude, openai):
+    for path, manifest in ((CLAUDE_MANIFEST, claude), (OPENAI_MANIFEST, openai)):
+        name, version = manifest.get('name'), manifest.get('version')
+        if not isinstance(name, str) or not NAME.match(name) or len(name) > 64:
+            fail(f'{path}: name must be lowercase letters, numbers and single hyphens, 64 characters at most')
+        if not isinstance(version, str) or not SEMVER.match(version):
+            fail(f'{path}: version must look like 1.2.3')
+    if claude.get('name') != openai.get('name'):
+        fail(f'the two manifests have different names: {claude.get("name")!r} and {openai.get("name")!r}')
+    if claude.get('version') != openai.get('version'):
+        fail(f'the two manifests have different versions: {claude.get("version")!r} and {openai.get("version")!r}')
+    if not openai.get('$schema'):
+        fail(f'{OPENAI_MANIFEST}: $schema is required')
+
+
+def check_links(path, manifest):
+    for where, value in walk(manifest):
+        key = where.rsplit('.', 1)[-1]
+        is_link = key.lower().endswith('url') or key in ('homepage', 'repository')
+        if is_link and isinstance(value, str) and not placeholder(value) and not value.startswith('https://'):
+            fail(f'{path}: {where} must be an https link')
+
+
+def check_interface(openai):
+    interface = openai.get('extensions', {}).get('com.openai', {}).get('interface', {})
+    for field, limit in INTERFACE_LIMITS.items():
+        value = interface.get(field)
+        if isinstance(value, str) and not placeholder(value) and len(value) > limit:
+            fail(f'{OPENAI_MANIFEST}: {field} is {len(value)} characters, and the limit is {limit}')
+    prompts = interface.get('defaultPrompt', [])
+    if len(prompts) > 3:
+        fail(f'{OPENAI_MANIFEST}: defaultPrompt has {len(prompts)} prompts, and the limit is 3')
+    for prompt in prompts:
+        if len(prompt) > 128:
+            fail(f'{OPENAI_MANIFEST}: a defaultPrompt is {len(prompt)} characters, and the limit is 128')
+    return interface
+
+
+def server_urls(path, config):
+    urls = set()
+    for name, server in config.get('mcpServers', {}).items():
+        url = server.get('url', '')
+        if not url.startswith('https://'):
+            fail(f'{path}: server {name} must have an https url')
+        urls.add(url)
+    if not urls:
+        fail(f'{path}: no MCP server is declared')
+    return urls
+
+
+def check_servers(claude_mcp, openai_mcp):
+    if server_urls(CLAUDE_MCP, claude_mcp) != server_urls(OPENAI_MCP, openai_mcp):
+        fail(f'{CLAUDE_MCP} and {OPENAI_MCP} name different servers')
+    # OpenAI rejects a package with request headers or a client secret in it. The secret, when
+    # there is one, is entered in its dashboard.
+    for where, value in walk(openai_mcp):
+        keys = where.replace('[', '.').split('.')
+        if 'clientSecret' in keys or ('headers' in keys and value not in ('', None)):
+            fail(f'{OPENAI_MCP}: {where} must not be in the package')
+
+
+def check_skills():
+    skills = sorted(path for path in (ROOT / 'skills').glob('*') if path.is_dir())
+    if not skills:
+        fail('skills/: no skill found')
+    for skill in skills:
+        file = skill / 'SKILL.md'
+        if not file.exists():
+            fail(f'skills/{skill.name}: SKILL.md is missing')
+            continue
+        header = re.match(r'^---\n(.*?)\n---\n', file.read_text(encoding='utf-8'), re.DOTALL)
+        fields = dict(re.findall(r'^(\w+):\s*(.+)$', header.group(1), re.MULTILINE)) if header else {}
+        if fields.get('name') != skill.name:
+            fail(f'skills/{skill.name}/SKILL.md: name in the header must be {skill.name!r}')
+        description = fields.get('description', '')
+        if not description or len(description) > 1024:
+            fail(f'skills/{skill.name}/SKILL.md: description is required, 1024 characters at most')
+
+
+def check_readme():
+    readme = ROOT / 'README.md'
+    words = len(readme.read_text(encoding='utf-8').split()) if readme.exists() else 0
+    if words < MIN_README_WORDS:
+        fail(f'README.md: {words} words, and Claude\'s directory asks for at least {MIN_README_WORDS}')
+
+
+def png_size(data):
+    if data[:8] != b'\x89PNG\r\n\x1a\n':
+        return None
+    return struct.unpack('>II', data[16:24])
+
+
+def check_image(path, where, reference):
+    if not isinstance(reference, str) or not reference.startswith('./'):
+        fail(f'{path}: {where} must be a path that starts with ./')
+        return
+    file = ROOT / reference
+    if not file.is_file():
+        fail(f'{path}: {where} points to {reference}, which is missing')
+        return
+    data = file.read_bytes()
+    if len(data) > MAX_IMAGE_BYTES:
+        fail(f'{reference}: larger than 5 MiB')
+    size = png_size(data)
+    if size and (size[0] != size[1] or size[0] < 48 or size[0] > 4096):
+        fail(f'{reference}: {size[0]}x{size[1]}, and it must be square, between 48 and 4096 pixels')
+
+
+def check_release(claude, openai, interface, tag):
+    for path, manifest in ((CLAUDE_MANIFEST, claude), (OPENAI_MANIFEST, openai)):
+        for where, value in walk(manifest):
+            if placeholder(value):
+                fail(f'{path}: {where} is not filled in')
+    for field in INTERFACE_REQUIRED:
+        if field not in interface:
+            fail(f'{OPENAI_MANIFEST}: {field} is required for review')
+    if 'icon' in claude:
+        check_image(CLAUDE_MANIFEST, 'icon', claude['icon'])
+    for field in IMAGE_FIELDS:
+        if field in interface:
+            check_image(OPENAI_MANIFEST, field, interface[field])
+    if not (ROOT / 'LICENSE').is_file():
+        fail('LICENSE: missing, and Claude\'s directory refuses a plugin without one')
+    if tag is not None and tag != f'v{openai.get("version")}':
+        fail(f'the tag is {tag}, and the manifests say version {openai.get("version")}')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--release', action='store_true', help='also run the checks a package must pass before upload')
+    parser.add_argument('--tag', help='with --release: the git tag, which must be v plus the version')
+    options = parser.parse_args()
+
+    claude, openai = load(CLAUDE_MANIFEST), load(OPENAI_MANIFEST)
+    check_identity(claude, openai)
+    check_links(CLAUDE_MANIFEST, claude)
+    check_links(OPENAI_MANIFEST, openai)
+    interface = check_interface(openai)
+    check_servers(load(CLAUDE_MCP), load(OPENAI_MCP))
+    check_skills()
+    check_readme()
+    if options.release:
+        check_release(claude, openai, interface, options.tag)
+
+    for message in errors:
+        print(f'  - {message}')
+    kind = 'release checks' if options.release else 'checks'
+    print(f'{len(errors)} problem(s) found.' if errors else f'All {kind} passed.')
+    return 1 if errors else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
