@@ -28,7 +28,7 @@
           "Why did Shield hold the email from ...?",
           "Find the invoice ... sent me last week"
         ],
-        "brandColor": "TODO",
+        "brandColor": "#84BD00",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/logo.png"
       }

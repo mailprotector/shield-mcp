@@ -84,6 +84,7 @@ an unsubscribe request to an address the sender published in the email.
 | `skills/shield/SKILL.md` | The skill, used by both assistants |
 | `.claude-plugin/plugin.json`, `.mcp.json` | Claude's plugin manifest and MCP server config |
 | `plugin.json`, `mcp.json` | ChatGPT's plugin manifest and MCP server config |
+| `assets/` | The icon and logo shown in the two directories |
 | `scripts/check.py` | Checks these files against what the two directories accept |
 | `scripts/build_zip.py` | Builds the zip that is uploaded to ChatGPT's directory |
 
