@@ -10,8 +10,8 @@ You need a Shield account to use it. The plugin contains no Shield code and no c
 ## Status
 
 In development. The plugin isn't listed in ChatGPT's or Claude's directory yet, and some of the
-tools below are still being released. Install steps, the license and a link to the privacy
-policy will be added before the first listing.
+tools below are still being released. Install steps and a link to the privacy policy will be
+added before the first listing.
 
 ## What's in the plugin
 
@@ -88,3 +88,11 @@ an unsubscribe request to an address the sender published in the email.
 ## Support
 
 https://support.mailprotector.com/hc/en-us
+
+## License
+
+Copyright 2026 Mailprotector. The files in this repository are licensed under the
+[Apache License, Version 2.0](LICENSE).
+
+The license covers these files only. It grants no rights to the Shield or Mailprotector names
+and logos, and no access to Shield, which requires an account.
