@@ -1,0 +1,31 @@
+# Release: on a version tag (vX.Y.Z), run the release checks, build the zip that is uploaded to
+# ChatGPT's plugin directory, and attach it to a GitHub Release with its checksum. Uses the
+# built-in token only, and nothing here runs for a pull request.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to create the release and attach the zip
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Run the release checks
+        run: python3 scripts/check.py --release --tag "$GITHUB_REF_NAME"
+
+      - name: Build the zip
+        run: python3 scripts/build_zip.py
+
+      - name: Publish the release
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
