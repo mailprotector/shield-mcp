@@ -9,7 +9,7 @@
   },
   "homepage": "TODO",
   "repository": "https://github.com/mailprotector/shield-mcp",
-  "license": "TODO",
+  "license": "Apache-2.0",
   "keywords": ["email", "security", "phishing", "spam"],
   "extensions": {
     "com.openai": {
