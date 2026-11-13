@@ -18,8 +18,7 @@ Requires a Shield account.
 ## Status
 
 In development. The plugin isn't listed in ChatGPT's or Claude's directory yet, and some of the
-tools below are still being released. Install steps and a link to the privacy policy will be
-added before the first listing.
+tools below are still being released. Install steps will be added before the first listing.
 
 ## What's in the plugin
 
@@ -86,6 +85,10 @@ tools return about your own mail: senders, recipients, subjects, a preview of ea
 Shield's findings and, when asked for, links, file names and headers. No tool returns an email's
 full body or the contents of an attached file. `security_briefing_unsubscribe` makes Shield send
 an unsubscribe request to an address the sender published in the email.
+
+Mailprotector's [privacy policy](https://mailprotector.com/privacy/) and
+[terms](https://mailprotector.com/terms/) apply. More about Shield:
+https://mailprotector.com/products/shield/
 
 ## Repository layout
 

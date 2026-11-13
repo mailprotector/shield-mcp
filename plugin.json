@@ -5,9 +5,9 @@
   "description": "Put Shield’s zero-trust email security and personal inbox controls to work in your AI assistant.",
   "author": {
     "name": "Mailprotector",
-    "url": "TODO"
+    "url": "https://mailprotector.com"
   },
-  "homepage": "TODO",
+  "homepage": "https://mailprotector.com/products/shield/",
   "repository": "https://github.com/mailprotector/shield-mcp",
   "license": "Apache-2.0",
   "keywords": [
@@ -30,9 +30,10 @@
         "developerName": "Mailprotector",
         "category": "TODO: Productivity, once the portal's list confirms it",
         "capabilities": [],
-        "websiteURL": "TODO",
-        "privacyPolicyURL": "TODO",
-        "termsOfServiceURL": "TODO",
+        "websiteURL": "https://mailprotector.com/products/shield/",
+        "supportURL": "https://support.mailprotector.com/hc/en-us",
+        "privacyPolicyURL": "https://mailprotector.com/privacy/",
+        "termsOfServiceURL": "https://mailprotector.com/terms/",
         "defaultPrompt": [
           "What needs my attention in my Security Briefing?",
           "Why did Shield hold the email from Acme?",
