@@ -1,11 +1,19 @@
 # Shield for ChatGPT and Claude
 
-Shield by Mailprotector reads every email on its way to you and decides what to do with it:
-deliver it, file it as junk, or hold it in Jail when it looks dangerous. This plugin connects
-ChatGPT or Claude to your Shield account, so you can ask an assistant what Shield filtered, why
-an email was held, and have it act on your mail and senders the way you would in Shield.
+Shield protects your inbox from threats and unwanted noise while giving you control over the
+email you want. Now you can work with Shield through a conversation with your AI assistant.
 
-You need a Shield account to use it. The plugin contains no Shield code and no credentials.
+Catch up on your Security Briefing, find a message, or ask why Shield held an email. Explore
+security findings in plain language to help you decide what to do next. Trust senders you want
+to hear from, silence those you don’t, and unsubscribe from unwanted mail.
+
+You can also review held sent email, manage messages, and adjust your Shield preferences without
+leaving the conversation.
+
+Connect your Shield account and choose the permissions you grant. Your assistant works with your
+own email and preferences, and Shield’s existing approval requirements still apply.
+
+Requires a Shield account.
 
 ## Status
 
@@ -21,10 +29,12 @@ added before the first listing.
 - **One skill**, [`skills/shield/SKILL.md`](skills/shield/SKILL.md). It explains Shield's terms
   to the assistant and how to handle common requests with Shield's tools.
 
+The plugin contains no Shield code and no credentials.
+
 ## What you can ask
 
 - "What's in my Security Briefing?"
-- "Why did Shield hold the email from Acme, and is it safe?"
+- "Why did Shield hold the email from Acme?"
 - "Release that one." / "Move those three to junk."
 - "Trust this sender." / "Silence them." / "Unsubscribe me."
 - "Find the invoice Dana sent me last week."

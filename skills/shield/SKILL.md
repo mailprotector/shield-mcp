@@ -61,7 +61,10 @@ everything that happened to it.
 days.
 
 **Unsubscribe.** Some email offers a one-click unsubscribe that Shield can send for the person.
-It is a request the sender may ignore. Silencing is Shield's own action and works either way.
+Shield sends the request within a few seconds, and the email's `unsubscribe` in the list then
+says whether the sender's server accepted it (`succeeded`) or not (`failed`). That is the only
+answer that comes back: nothing tells Shield whether the sender actually stops. Silencing is
+Shield's own action and works either way.
 
 ## Before changing anything
 
@@ -139,7 +142,9 @@ Three tools do this, and they differ:
 - `security_briefing_silence_sender` keeps the sender's future mail out of the inbox. It always
   works. Choose `junk` (the default), `jail`, `trash` or `archive`.
 - `security_briefing_unsubscribe` asks the sender to stop. It is available only when the email's
-  `unsubscribe` in the list is `available`. The sender may ignore it.
+  `unsubscribe` in the list is `available`. Tell the person the request was sent, and don't wait
+  for or promise a confirmation from the sender. If they ask later, the list shows `succeeded` or
+  `failed`. If the sender's mail keeps coming, offer to silence them.
 - `security_briefing_move` moves this one email and, for Junk or Jail, silences the sender too.
 
 For a newsletter or marketing mail the person signed up for, unsubscribing is the polite first

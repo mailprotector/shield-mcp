@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mailprotector-shield",
   "version": "0.1.0",
-  "description": "TODO: one line from the Listing copy to-do",
+  "description": "Put Shield’s zero-trust email security and personal inbox controls to work in your AI assistant.",
   "author": {
     "name": "Mailprotector",
     "url": "TODO"
@@ -10,23 +10,33 @@
   "homepage": "TODO",
   "repository": "https://github.com/mailprotector/shield-mcp",
   "license": "Apache-2.0",
-  "keywords": ["email", "security", "phishing", "spam"],
+  "keywords": [
+    "email",
+    "email security",
+    "inbox",
+    "phishing",
+    "spam",
+    "unsubscribe",
+    "Microsoft 365",
+    "Mailprotector",
+    "Shield"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Shield",
-        "shortDescription": "TODO: Listing copy",
-        "longDescription": "TODO: Listing copy",
+        "shortDescription": "Take control of your email",
+        "longDescription": "Shield protects your inbox from threats and unwanted noise while giving you control over the email you want. Now you can work with Shield through a conversation with your AI assistant.\n\nCatch up on your Security Briefing, find a message, or ask why Shield held an email. Explore security findings in plain language to help you decide what to do next. Trust senders you want to hear from, silence those you don’t, and unsubscribe from unwanted mail.\n\nYou can also review held sent email, manage messages, and adjust your Shield preferences without leaving the conversation.\n\nConnect your Shield account and choose the permissions you grant. Your assistant works with your own email and preferences, and Shield’s existing approval requirements still apply.\n\nRequires a Shield account.",
         "developerName": "Mailprotector",
-        "category": "TODO: from OpenAI's category list",
+        "category": "TODO: Productivity, once the portal's list confirms it",
         "capabilities": [],
         "websiteURL": "TODO",
         "privacyPolicyURL": "TODO",
         "termsOfServiceURL": "TODO",
         "defaultPrompt": [
-          "What's in my Security Briefing?",
-          "Why did Shield hold the email from ...?",
-          "Find the invoice ... sent me last week"
+          "What needs my attention in my Security Briefing?",
+          "Why did Shield hold the email from Acme?",
+          "Find the invoice Dana sent me last week."
         ],
         "brandColor": "#84BD00",
         "composerIcon": "./assets/icon.png",
