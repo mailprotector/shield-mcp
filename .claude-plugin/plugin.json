@@ -1,19 +1,29 @@
 {
   "name": "mailprotector-shield",
-  "displayName": "Shield",
+  "displayName": "Mailprotector Shield",
   "version": "0.1.0",
-  "description": "TODO: one line from the Listing copy to-do",
+  "description": "Put Shield’s zero-trust email security and personal inbox controls to work in your AI assistant.",
   "author": {
     "name": "Mailprotector",
-    "url": "TODO"
+    "url": "https://mailprotector.com"
   },
-  "homepage": "TODO",
+  "homepage": "https://mailprotector.com/products/shield/",
   "repository": "https://github.com/mailprotector/shield-mcp",
   "license": "Apache-2.0",
-  "keywords": ["email", "security", "phishing", "spam"],
+  "keywords": [
+    "email",
+    "email security",
+    "inbox",
+    "phishing",
+    "spam",
+    "unsubscribe",
+    "Microsoft 365",
+    "Mailprotector",
+    "Shield"
+  ],
   "icon": "./assets/icon.png",
   "documentationUrl": "TODO",
   "supportUrl": "https://support.mailprotector.com/hc/en-us",
-  "privacyPolicyUrl": "TODO",
-  "termsOfServiceUrl": "TODO"
+  "privacyPolicyUrl": "https://mailprotector.com/privacy/",
+  "termsOfServiceUrl": "https://mailprotector.com/terms/"
 }
