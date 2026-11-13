@@ -129,8 +129,9 @@ how risky it rated the email, and leave the decision to release it with them.
    is a release. Each email's `moves` in the list says which destinations Shield allows from
    where it is.
 3. Tell the person what the result says, including two things it may report:
-   - A move out of Junk or Jail to the inbox also trusts the sender, and a move to Junk or Jail
-     silences them. Say so before the move, since it changes the sender's future mail.
+   - A move can change the sender's future mail. Out of Junk or Jail to the inbox trusts the
+     sender, and so does out of Junk to Bundled. A move to Junk or Jail silences them, and a move
+     out of Junk to Archive sends their future mail to Archive. Say so before the move.
    - A high-risk release may become a veto request. Then the email is still in Jail, waiting on
      an administrator. Don't say it was released.
 4. Emails the tool skipped come back with a reason. Pass the reason on.
@@ -146,6 +147,7 @@ Three tools do this, and they differ:
   for or promise a confirmation from the sender. If they ask later, the list shows `succeeded` or
   `failed`. If the sender's mail keeps coming, offer to silence them.
 - `security_briefing_move` moves this one email and, for Junk or Jail, silences the sender too.
+  From Junk, a move to Archive does the same with Archive.
 
 For a newsletter or marketing mail the person signed up for, unsubscribing is the polite first
 step and silencing makes sure. For anything suspicious, silence the sender and don't unsubscribe:
