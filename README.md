@@ -1,4 +1,4 @@
-# Shield for ChatGPT and Claude
+# Mailprotector Shield for ChatGPT and Claude
 
 Shield protects your inbox from threats and unwanted noise while giving you control over the
 email you want. Now you can work with Shield through a conversation with your AI assistant.
