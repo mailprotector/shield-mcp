@@ -34,6 +34,16 @@ MIN_BRAND_CONTRAST = 2.0
 HEX_COLOR = re.compile(r'^#[0-9A-Fa-f]{6}$')
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 MIN_README_WORDS = 40
+# OpenAI's first review of a plugin with an MCP server needs exactly this many cases of each kind,
+# and the portal reads them only from the uploaded zip.
+TEST_CASE_COUNTS = {'positive': 5, 'negative': 3}
+TEST_CASE_FIELDS = {'positive': ['description', 'prompt', 'tools_triggered', 'expected_behavior'],
+                    'negative': ['description', 'prompt']}
+MAX_TEST_CASE_DESCRIPTION = 4000
+# OpenAI rejects a package with these. Reviewer access is entered in its dashboard.
+REVIEW_FORBIDDEN = ['test_credentials', 'reviewer_instructions']
+# The tool table in README.md is the list of tools a test case may name.
+README_TOOL_ROW = re.compile(r'^\| `([a-z0-9_]+)` \|', re.MULTILINE)
 
 errors = []
 
@@ -150,6 +160,49 @@ def check_servers(claude_mcp, openai_mcp):
             fail(f'{OPENAI_MCP}: {where} must not be in the package')
 
 
+def readme_tools():
+    readme = ROOT / 'README.md'
+    return set(README_TOOL_ROW.findall(readme.read_text(encoding='utf-8'))) if readme.exists() else set()
+
+
+def check_review(openai, openai_mcp):
+    review = openai.get('extensions', {}).get('com.openai', {}).get('review') or {}
+    for field in REVIEW_FORBIDDEN:
+        if field in review:
+            fail(f'{OPENAI_MANIFEST}: review.{field} must not be in the package')
+    cases = review.get('test_cases')
+    if cases is None:
+        return
+    if len(openai_mcp.get('mcpServers', {})) != 1:
+        fail(f'{OPENAI_MANIFEST}: review.test_cases needs exactly one server in {OPENAI_MCP}')
+    tools = readme_tools()
+    for kind, count in TEST_CASE_COUNTS.items():
+        listed = cases.get(kind)
+        if not isinstance(listed, list) or len(listed) != count:
+            found = len(listed) if isinstance(listed, list) else 0
+            fail(f'{OPENAI_MANIFEST}: review.test_cases.{kind} has {found} case(s), and OpenAI needs exactly {count}')
+            continue
+        for index, case in enumerate(listed):
+            where = f'review.test_cases.{kind}[{index}]'
+            if not isinstance(case, dict):
+                fail(f'{OPENAI_MANIFEST}: {where} must be an object')
+                continue
+            for field in TEST_CASE_FIELDS[kind]:
+                value = case.get(field)
+                if not isinstance(value, str) or not value.strip():
+                    fail(f'{OPENAI_MANIFEST}: {where}.{field} is required')
+            description = case.get('description')
+            if kind == 'positive' and isinstance(description, str) and len(description) > MAX_TEST_CASE_DESCRIPTION:
+                fail(f'{OPENAI_MANIFEST}: {where}.description is {len(description)} characters, '
+                     f'and the limit is {MAX_TEST_CASE_DESCRIPTION}')
+            triggered = case.get('tools_triggered')
+            if kind == 'positive' and isinstance(triggered, str):
+                for tool in (name.strip() for name in triggered.split(',')):
+                    if tool and tool not in tools:
+                        fail(f'{OPENAI_MANIFEST}: {where}.tools_triggered names {tool}, '
+                             'which is not in the tool table in README.md')
+
+
 def check_skills():
     skills = sorted(path for path in (ROOT / 'skills').glob('*') if path.is_dir())
     if not skills:
@@ -205,6 +258,8 @@ def check_release(claude, openai, interface, tag):
     for field in INTERFACE_REQUIRED:
         if field not in interface:
             fail(f'{OPENAI_MANIFEST}: {field} is required for review')
+    if (openai.get('extensions', {}).get('com.openai', {}).get('review') or {}).get('test_cases') is None:
+        fail(f'{OPENAI_MANIFEST}: review.test_cases is required for review')
     if 'icon' in claude:
         check_image(CLAUDE_MANIFEST, 'icon', claude['icon'])
     for field in IMAGE_FIELDS:
@@ -227,7 +282,9 @@ def main():
     check_links(CLAUDE_MANIFEST, claude)
     check_links(OPENAI_MANIFEST, openai)
     interface = check_interface(openai)
-    check_servers(load(CLAUDE_MCP), load(OPENAI_MCP))
+    openai_mcp = load(OPENAI_MCP)
+    check_servers(load(CLAUDE_MCP), openai_mcp)
+    check_review(openai, openai_mcp)
     check_skills()
     check_readme()
     if options.release:
