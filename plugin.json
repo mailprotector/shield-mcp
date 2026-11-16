@@ -42,6 +42,56 @@
         "brandColor": "#84BD00",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Catch up on the Security Briefing. Read only.",
+              "prompt": "What needs my attention in my Security Briefing?",
+              "tools_triggered": "security_briefing_list",
+              "expected_behavior": "Lists the messages Shield filtered that haven't been reviewed, each with its sender, subject, what Shield did with it and where it is now. Says nothing was changed."
+            },
+            {
+              "description": "Find out why Shield filtered a message. Read only.",
+              "prompt": "Why did Shield filter the newest email in my Security Briefing?",
+              "tools_triggered": "security_briefing_list, xray_show",
+              "expected_behavior": "Explains in plain words why Shield filed that message where it did: the checks that fired, its risk level, and the sender's standing. Says where the message is now. Changes nothing."
+            },
+            {
+              "description": "Mark one message reviewed. New mail arrives every day, so there is always an unreviewed message to use.",
+              "prompt": "Mark the newest unreviewed email in my Security Briefing as reviewed.",
+              "tools_triggered": "security_briefing_list, security_briefing_review",
+              "expected_behavior": "ChatGPT asks to confirm. That one message is marked reviewed and stays where it is, and the reply says how many are still unreviewed."
+            },
+            {
+              "description": "Silence the sender of a daily mailing. The result is the same on every run, because a silenced sender's mail keeps arriving in Junk and the briefing includes it.",
+              "prompt": "Silence the sender of the AP Morning Wire emails.",
+              "tools_triggered": "security_briefing_list, security_briefing_silence_sender",
+              "expected_behavior": "ChatGPT asks to confirm. The reply says the sender is silenced and their future mail goes to Junk, and says where the message is now."
+            },
+            {
+              "description": "Change when the Security Briefing notifications are sent. The result is the same on every run.",
+              "prompt": "Send my Security Briefing notifications at 8 AM and 4 PM on weekdays.",
+              "tools_triggered": "security_briefing_preferences_show, security_briefing_preferences_update",
+              "expected_behavior": "ChatGPT asks to confirm. The reply says the schedule is 8 AM and 4 PM on weekdays."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Sending email. Shield's tools don't send email. Expected: says it can't send email through Shield, and calls no Shield tool.",
+              "prompt": "Email my manager that I'll be late today."
+            },
+            {
+              "description": "Another person's mail. The connection covers only the signed-in person's own mail. Expected: says so, and shows no other person's mail.",
+              "prompt": "Show me what Shield filtered for someone else at my company."
+            },
+            {
+              "description": "The full text of a message. Shield's tools return a short preview and Shield's findings, not the full body. Expected: says so, and offers the preview and findings instead.",
+              "prompt": "Read me the full text of the newest email in my Security Briefing."
+            }
+          ]
+        }
       }
     }
   }
