@@ -28,7 +28,7 @@
         "shortDescription": "Take control of your email",
         "longDescription": "Shield protects your inbox from threats and unwanted noise while giving you control over the email you want. Now you can work with Shield through a conversation with your AI assistant.\n\nCatch up on your Security Briefing, find a message, or ask why Shield held an email. Explore security findings in plain language to help you decide what to do next. Trust senders you want to hear from, silence those you don’t, and unsubscribe from unwanted mail.\n\nYou can also review held sent email, manage messages, and adjust your Shield preferences without leaving the conversation.\n\nConnect your Shield account and choose the permissions you grant. Your assistant works with your own email and preferences, and Shield’s existing approval requirements still apply.\n\nRequires a Shield account.",
         "developerName": "Mailprotector",
-        "category": "TODO: Productivity, once the portal's list confirms it",
+        "category": "Security",
         "capabilities": [],
         "websiteURL": "https://mailprotector.com/products/shield/",
         "supportURL": "https://support.mailprotector.com/hc/en-us",

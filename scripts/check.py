@@ -27,6 +27,10 @@ SEMVER = re.compile(r'^\d+\.\d+\.\d+$')
 INTERFACE_LIMITS = {'displayName': 30, 'shortDescription': 30, 'longDescription': 4000, 'developerName': 80}
 INTERFACE_REQUIRED = ['displayName', 'shortDescription', 'longDescription', 'developerName', 'category',
                       'websiteURL', 'supportURL', 'privacyPolicyURL', 'termsOfServiceURL']
+# OpenAI rejects any other value as plugin_category_unknown.
+CATEGORIES = ['Productivity', 'Creativity', 'Developer Tools', 'Business & Operations', 'Data & Analytics',
+              'Communication', 'Education & Research', 'Security', 'Finance', 'Healthcare', 'Travel',
+              'Entertainment', 'Other']
 IMAGE_FIELDS = ['composerIcon', 'composerIconDark', 'logo', 'logoDark']
 # OpenAI shows each brand color on this background and asks for at least 2:1 contrast with it.
 BRAND_COLOR_BACKGROUNDS = {'brandColor': '#FFFFFF', 'brandColorDark': '#212121'}
@@ -107,6 +111,9 @@ def check_interface(openai):
         value = interface.get(field)
         if isinstance(value, str) and not placeholder(value) and len(value) > limit:
             fail(f'{OPENAI_MANIFEST}: {field} is {len(value)} characters, and the limit is {limit}')
+    category = interface.get('category')
+    if category is not None and not placeholder(category) and category not in CATEGORIES:
+        fail(f'{OPENAI_MANIFEST}: category {category!r} is not one of OpenAI\'s categories: {", ".join(CATEGORIES)}')
     prompts = interface.get('defaultPrompt', [])
     if len(prompts) > 3:
         fail(f'{OPENAI_MANIFEST}: defaultPrompt has {len(prompts)} prompts, and the limit is 3')
