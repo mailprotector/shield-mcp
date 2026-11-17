@@ -174,11 +174,17 @@ def readme_tools():
 
 def check_review(openai, openai_mcp):
     review = openai.get('extensions', {}).get('com.openai', {}).get('review') or {}
+    if not isinstance(review, dict):
+        fail(f'{OPENAI_MANIFEST}: review must be an object')
+        return
     for field in REVIEW_FORBIDDEN:
         if field in review:
             fail(f'{OPENAI_MANIFEST}: review.{field} must not be in the package')
     cases = review.get('test_cases')
     if cases is None:
+        return
+    if not isinstance(cases, dict):
+        fail(f'{OPENAI_MANIFEST}: review.test_cases must be an object')
         return
     if len(openai_mcp.get('mcpServers', {})) != 1:
         fail(f'{OPENAI_MANIFEST}: review.test_cases needs exactly one server in {OPENAI_MCP}')

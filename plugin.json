@@ -50,7 +50,7 @@
               "description": "Catch up on the Security Briefing. Read only.",
               "prompt": "What needs my attention in my Security Briefing?",
               "tools_triggered": "security_briefing_list",
-              "expected_behavior": "Lists the messages Shield filtered that haven't been reviewed, each with its sender, subject, what Shield did with it and where it is now. Says nothing was changed."
+              "expected_behavior": "Lists the messages Shield filtered that haven't been reviewed, each with its sender, subject, what Shield did with it and where it is now. Changes nothing."
             },
             {
               "description": "Find out why Shield filtered a message. Read only.",
