@@ -132,7 +132,9 @@ how risky it rated the email, and leave the decision to release it with them.
    - Some moves also trust or silence the sender for their future mail, depending on where the
      email was and where it goes. Before the move, tell the person this can happen. Afterwards,
      `sender_changes` has a row for each sender whose standing changed, with their standing
-     `before` and `after`. Tell the person each one. When it is empty, no sender changed.
+     `before` and `after`. Tell the person each one. When it is empty, Shield found no sender
+     whose standing had changed when it answered. Part of a move can finish later, so don't
+     promise that no sender changed.
    - A high-risk release may become a veto request. Then the email is still in Jail, waiting on
      an administrator. Don't say it was released.
 4. Emails the tool skipped come back with a reason. Pass the reason on.
