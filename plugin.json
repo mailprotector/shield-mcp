@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mailprotector-shield",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Put Shield’s zero-trust email security and personal inbox controls to work in your AI assistant.",
   "author": {
     "name": "Mailprotector",
