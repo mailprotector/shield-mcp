@@ -3,9 +3,9 @@
 Shield protects your inbox from threats and unwanted noise while giving you control over the
 email you want. Now you can work with Shield through a conversation with your AI assistant.
 
-Catch up on your Security Briefing, find a message, or ask why Shield held an email. Explore
-security findings in plain language to help you decide what to do next. Trust senders you want
-to hear from, silence those you don’t, and unsubscribe from unwanted mail.
+Catch up on your Security Briefing or ask why Shield held an email. Explore security findings in
+plain language to help you decide what to do next. Trust senders you want to hear from, silence
+those you don’t, and unsubscribe from unwanted mail.
 
 You can also review held sent email, manage messages, and adjust your Shield preferences without
 leaving the conversation.
@@ -17,8 +17,8 @@ Requires a Shield account.
 
 ## Status
 
-In development. The plugin isn't listed in ChatGPT's or Claude's directory yet, and some of the
-tools below are still being released. Install steps will be added before the first listing.
+In development. The plugin isn't listed in ChatGPT's or Claude's directory yet. Install steps
+will be added before the first listing.
 
 ## What's in the plugin
 
@@ -36,7 +36,6 @@ The plugin contains no Shield code and no credentials.
 - "Why did Shield hold the email from Acme?"
 - "Release that one." / "Move those three to junk."
 - "Trust this sender." / "Silence them." / "Unsubscribe me."
-- "Find the invoice Dana sent me last week."
 - "Is Shield holding anything I sent?"
 - "Send my briefing notifications at 8 and 4 on weekdays."
 
@@ -49,7 +48,6 @@ The assistant works only on the mail and preferences of the person who connected
 | `profile_show` | Shows the account the connection acts as and what it may do | No |
 | `security_briefing_list` | Lists the mail in your Security Briefing: received mail, or sent mail Shield is holding | No |
 | `xray_show` | Shows Shield's findings on one email: checks, decision, links, files, headers, timeline | No |
-| `spotlight_search` | Searches your received and sent mail | No |
 | `security_briefing_preferences_show` | Shows your Security Briefing preferences | No |
 | `security_briefing_review` | Marks emails in the briefing reviewed | Yes |
 | `security_briefing_move` | Moves emails, or releases them from Jail | Yes |
@@ -68,7 +66,7 @@ When you connect, Shield shows which of these the assistant is asking for, and y
 
 | Permission | Allows |
 | --- | --- |
-| `email:read` | Listing, searching and reading Shield's findings on your mail |
+| `email:read` | Listing your mail and reading Shield's findings on it |
 | `email:write` | Moving and releasing mail, changing senders, unsubscribing |
 | `preferences:read` | Reading your Security Briefing preferences |
 | `preferences:write` | Changing them |

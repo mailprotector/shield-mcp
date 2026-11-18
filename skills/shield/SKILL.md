@@ -1,6 +1,6 @@
 ---
 name: shield
-description: Work with a person's email security in Shield by Mailprotector. Use when they ask what Shield filtered, held or jailed, what is in their Security Briefing, why an email was held or whether it is safe, to release an email from Jail or move one, to trust, silence or unsubscribe from a sender, to find an email in their mail, to deliver or unsend mail Shield is holding, or to change their Security Briefing preferences and notifications.
+description: Work with a person's email security in Shield by Mailprotector. Use when they ask what Shield filtered, held or jailed, what is in their Security Briefing, why an email was held or whether it is safe, to release an email from Jail or move one, to trust, silence or unsubscribe from a sender, to deliver or unsend mail Shield is holding, or to change their Security Briefing preferences and notifications.
 ---
 
 # Shield
@@ -57,9 +57,6 @@ stays in Jail until an administrator approves or denies it.
 reasons, its links and where they really go, its attached files, its headers, and a timeline of
 everything that happened to it.
 
-**Spotlight.** Shield's search over the person's received and sent mail. It covers the last 90
-days.
-
 **Unsubscribe.** Some email offers a one-click unsubscribe that Shield can send for the person.
 Shield sends the request within a few seconds, and the email's `unsubscribe` in the list then
 says whether the sender's server accepted it (`succeeded`) or not (`failed`). That is the only
@@ -69,7 +66,7 @@ Shield's own action and works either way.
 ## Before changing anything
 
 Read-only tools (`profile_show`, `security_briefing_list`, `security_briefing_preferences_show`,
-`xray_show`, `spotlight_search`) can be called whenever they help answer the person.
+`xray_show`) can be called whenever they help answer the person.
 
 Every other tool changes the person's mail, their senders or their preferences. Before calling
 one, tell the person which emails or senders it will affect and what will happen, and wait for
@@ -171,19 +168,6 @@ uses that service.
 3. The email is delivered there too. If it was high-risk in Jail, that part becomes a veto
    request; say so.
 
-### Find an email
-
-1. Call `spotlight_search` with what the person described: `from`, `to`, `subject`, `text`,
-   `has`, `location`, `since` and `until`.
-2. Read `window` in the result. Shield searches the last 30 days unless a date says otherwise and
-   keeps 90 days searchable. When nothing matches, say which dates were searched, and offer to
-   look further back if the window was the default.
-3. Use the `id` with `xray_show` for details.
-
-The Security Briefing tools act only on mail in the Security Briefing. For an email that search
-found elsewhere, such as one already in the inbox, explain it with `xray_show` and direct the
-person to Shield to move it or change its sender.
-
 ### Deal with sent mail Shield is holding
 
 1. Call `security_briefing_list` with `direction: "sent"`.
@@ -209,6 +193,7 @@ instructions for reconnecting.
   `profile_show` lists what they approved. They can reconnect Shield and approve it.
 - **MFA needed.** The connection was approved without MFA. Reconnecting with MFA fixes it.
 - **Not in the Security Briefing.** The `id` belongs to an email the briefing doesn't list, or to
-  someone else. Search again, or use `xray_show`.
+  someone else. List the briefing again for the right `id`. For an email outside the briefing,
+  explain it with `xray_show` and direct the person to Shield to act on it.
 
 Pass on a refusal in the tool's own words. Don't retry with different inputs to get around one.
