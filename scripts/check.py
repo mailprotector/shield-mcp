@@ -120,6 +120,12 @@ def check_interface(openai):
     for prompt in prompts:
         if len(prompt) > 128:
             fail(f'{OPENAI_MANIFEST}: a defaultPrompt is {len(prompt)} characters, and the limit is 128')
+    capabilities = interface.get('capabilities', [])
+    if len(capabilities) > 20:
+        fail(f'{OPENAI_MANIFEST}: capabilities has {len(capabilities)} items, and the limit is 20')
+    for capability in capabilities:
+        if len(capability) >= 120:
+            fail(f'{OPENAI_MANIFEST}: a capability is {len(capability)} characters, and it must be under 120')
     for field, background in BRAND_COLOR_BACKGROUNDS.items():
         color = interface.get(field)
         if color is None or placeholder(color):
