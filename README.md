@@ -102,7 +102,9 @@ https://mailprotector.com/products/shield/
 
 Every pull request runs `python3 scripts/check.py`. A version tag such as `v1.0.0` runs
 `python3 scripts/check.py --release`, builds the zip and attaches it to a GitHub Release with its
-SHA-256 checksum. Both scripts need only Python 3 and run the same way on your own computer.
+SHA-256 checksum. A release candidate tag such as `v1.0.0-rc.1` does the same as a pre-release,
+and reports listing fields that are not filled in yet as warnings instead of failing. Both scripts
+need only Python 3 and run the same way on your own computer.
 
 ## Support
 

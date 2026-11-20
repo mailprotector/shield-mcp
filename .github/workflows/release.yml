@@ -1,6 +1,6 @@
-# Release: on a version tag (vX.Y.Z), run the release checks, build the zip that is uploaded to
-# ChatGPT's plugin directory, and attach it to a GitHub Release with its checksum. Uses the
-# built-in token only, and nothing here runs for a pull request.
+# Release: on a version tag (vX.Y.Z, or vX.Y.Z-rc.N for a pre-release), run the release checks,
+# build the zip that is uploaded to ChatGPT's plugin directory, and attach it to a GitHub Release
+# with its checksum. Uses the built-in token only, and nothing here runs for a pull request.
 name: Release
 
 on:
@@ -26,6 +26,9 @@ jobs:
         run: python3 scripts/build_zip.py
 
       - name: Publish the release
-        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
+        run: |
+          prerelease=""
+          case "$GITHUB_REF_NAME" in *-rc.*) prerelease="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes --verify-tag $prerelease
         env:
           GH_TOKEN: ${{ github.token }}
