@@ -125,7 +125,7 @@ how risky it rated the email, and leave the decision to release it with them.
 2. Call `security_briefing_move` with the `id`s and the destination. Moving to `inbox` from Jail
    is a release. Each email's `moves` in the list says which destinations Shield allows from
    where it is.
-3. Tell the person what the result says, including two things it may report:
+3. Tell the person what the result says, including three things it may report:
    - Some moves also trust or silence the sender for their future mail, depending on where the
      email was and where it goes. Before the move, tell the person this can happen. Afterwards,
      `sender_changes` has a row for each sender whose standing changed, with their standing
@@ -134,14 +134,28 @@ how risky it rated the email, and leave the decision to release it with them.
      promise that no sender changed.
    - A high-risk release may become a veto request. Then the email is still in Jail, waiting on
      an administrator. Don't say it was released.
+   - If the result has a `not_moved` list with an `id` in it, Microsoft 365 didn't respond and
+     that email is still where it was. Say so, and offer to try the move again in a few
+     minutes. A change in `sender_changes` is saved even when the sender's email is in
+     `not_moved`, so tell the person about it too.
 4. Emails the tool skipped come back with a reason. Pass the reason on.
+5. Say where an email is only from what the result or the list shows:
+   - One email in a call is moved before the tool answers. When its `id` is in `moved`, it is
+     in the new place.
+   - Several emails in one call are queued, and each can take a minute to move. Read `location`
+     from `security_briefing_list` before saying where one is.
+   - When a sender's standing changes, Shield also moves their other mail that arrived while
+     they were a new sender. It does this after the tool answers, so the list can show that
+     mail in its old place for a short time. Mail from the sender that Shield had already filed
+     stays where it is.
 
 ### Stop mail from a sender
 
 Three tools do this, and they differ:
 
-- `security_briefing_silence_sender` keeps the sender's future mail out of the inbox. It always
-  works. Choose `junk` (the default), `jail`, `trash` or `archive`.
+- `security_briefing_silence_sender` keeps the sender's future mail out of the inbox. It is
+  always available. Call it with the `id` of one of their emails, and choose `junk` (the
+  default), `jail`, `trash` or `archive`.
 - `security_briefing_unsubscribe` asks the sender to stop. It is available only when the email's
   `unsubscribe` in the list is `available`. Tell the person the request was sent, and don't wait
   for or promise a confirmation from the sender. If they ask later, the list shows `succeeded` or
@@ -153,8 +167,17 @@ For a newsletter or marketing mail the person signed up for, unsubscribing is th
 step and silencing makes sure. For anything suspicious, silence the sender and don't unsubscribe:
 an unsubscribe request tells the sender the address is read.
 
-After silencing, read each email's `location` before saying it moved. Silencing files future mail
-and moves an existing email only from somewhere more visible.
+After silencing, read `outcome` in the result:
+
+- `silenced`: the sender is silenced. The email moved only if it was somewhere more visible
+  than the destination, so read its `location` from `security_briefing_list` before saying it
+  moved.
+- `not_moved`: the sender is silenced, but Microsoft 365 didn't respond and the email is still
+  where it was. Say so, and offer to move it with `security_briefing_move` in a few minutes.
+- `skipped`: nothing changed. Pass on the `reason`.
+
+The tool takes one email. For several emails, use `security_briefing_move`, which silences a
+sender where the same move in Shield would, or call the tool once for each sender.
 
 `whole_domain: true` applies a trust or a silence to every address at the sender's domain. Offer
 it only when the person asks about the whole company or domain. When the domain is a shared mail
@@ -165,8 +188,14 @@ uses that service.
 
 1. Confirm the sender and where their mail should go: `inbox`, or `bundled` on plans that have it.
 2. Call `security_briefing_trust_sender` with the `id` of one of their emails.
-3. The email is delivered there too. If it was high-risk in Jail, that part becomes a veto
-   request; say so.
+3. Read `outcome` in the result:
+   - `trusted`: the sender is trusted and the email was delivered there too.
+   - `veto_requested`: the email was high-risk in Jail, so it is still there, waiting on an
+     administrator. The sender's standing didn't change. Don't say the email was released.
+   - `not_moved`: the sender is trusted, but Microsoft 365 didn't respond and the email is
+     still where it was. Say so, and offer to move it with `security_briefing_move` in a few
+     minutes.
+   - `skipped`: nothing changed. Pass on the `reason`.
 
 ### Deal with sent mail Shield is holding
 
