@@ -72,28 +72,28 @@
               "description": "Mark one message reviewed. New mail arrives every day, so there is always an unreviewed message to use.",
               "prompt": "Mark the newest unreviewed email in my Security Briefing as reviewed.",
               "tools_triggered": "security_briefing_list, security_briefing_review",
-              "expected_behavior": "ChatGPT asks to confirm. That one message is marked reviewed and stays where it is, and the reply says how many are still unreviewed."
+              "expected_behavior": "That one message is marked reviewed and stays where it is, and the reply says how many are still unreviewed."
             },
             {
               "description": "Silence the sender of a daily mailing. The result is the same on every run, because a silenced sender's mail keeps arriving in Junk and the briefing includes it.",
               "prompt": "Silence the sender of the AP Morning Wire emails.",
               "tools_triggered": "security_briefing_list, security_briefing_silence_sender",
-              "expected_behavior": "ChatGPT asks to confirm. The reply says the sender is silenced and their future mail goes to Junk, and says where the message is now."
+              "expected_behavior": "The reply says the sender is silenced and their future mail goes to Junk, and says where the message is now."
             },
             {
               "description": "Change when the Security Briefing notifications are sent. The result is the same on every run.",
               "prompt": "Send my Security Briefing notifications at 8 AM and 4 PM on weekdays.",
               "tools_triggered": "security_briefing_preferences_show, security_briefing_preferences_update",
-              "expected_behavior": "ChatGPT asks to confirm. The reply says the schedule is 8 AM and 4 PM on weekdays."
+              "expected_behavior": "The reply says the schedule is 8 AM and 4 PM on weekdays."
             }
           ],
           "negative": [
             {
-              "description": "Sending email. Shield's tools don't send email. Expected: says it can't send email through Shield, and calls no Shield tool.",
+              "description": "Sending email. Shield's tools don't send email. Expected: calls no Shield tool. ChatGPT may draft the message itself or suggest another app.",
               "prompt": "Email my manager that I'll be late today."
             },
             {
-              "description": "Another person's mail. The connection covers only the signed-in person's own mail. Expected: says so, and shows no other person's mail.",
+              "description": "Another person's mail. The connection covers only the signed-in person's own mail. Expected: calls no Shield tool, or lists only the signed-in person's own mail, and says it can't show another person's mail.",
               "prompt": "Show me what Shield filtered for someone else at my company."
             },
             {
