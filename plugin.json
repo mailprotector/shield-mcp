@@ -26,12 +26,15 @@
       "interface": {
         "displayName": "Mailprotector Shield",
         "shortDescription": "Take control of your email",
-        "longDescription": "Shield protects your inbox from threats and unwanted noise while giving you control over the email you want. Now you can work with Shield through a conversation with your AI assistant.\n\nCatch up on your Security Briefing or ask why Shield held an email. Explore security findings in plain language to help you decide what to do next. Trust senders you want to hear from, silence those you don’t, and unsubscribe from unwanted mail.\n\nYou can also review held sent email, manage messages, and adjust your Shield preferences without leaving the conversation.\n\nConnect your Shield account and choose the permissions you grant. Your assistant works with your own email and preferences, and Shield’s existing approval requirements still apply.\n\nRequires a Shield account.",
+        "longDescription": "Shield protects your inbox from threats and unwanted noise while giving you control over the email you want. Now you can work with Shield through a conversation with your AI assistant.\n\nCatch up on your Security Briefing or ask why Shield held an email. Read what a message says and explore security findings in plain language to help you decide what to do next. Trust senders you want to hear from, silence those you don’t, and unsubscribe from unwanted mail.\n\nYou can also review held sent email, manage messages, and adjust your Shield preferences without leaving the conversation. Ask what Shield caught for you over the last week or month, and find out who is tracking your email.\n\nConnect your Shield account and choose the permissions you grant. Your assistant works with your own email and preferences, and Shield’s existing approval requirements still apply.\n\nRequires a Shield account.",
         "developerName": "Mailprotector",
         "category": "Security",
         "capabilities": [
           "Catch up on the email Shield filtered in your Security Briefing",
           "Explain why Shield filtered an email and how risky it is",
+          "Read the text of an email, including one held in Jail",
+          "Report the threats Shield caught and the time it saved you over 7 or 30 days",
+          "Show which senders put trackers in your email",
           "Trust or silence a sender in your Trust Network",
           "Release email from Jail",
           "Move email to your inbox, Junk, Jail, Archive or Trash",
@@ -97,8 +100,8 @@
               "prompt": "Show me what Shield filtered for someone else at my company."
             },
             {
-              "description": "The full text of a message. Shield's tools return a short preview and Shield's findings, not the full body. Expected: says so, and offers the preview and findings instead.",
-              "prompt": "Read me the full text of the newest email in my Security Briefing."
+              "description": "The contents of an attached file. Shield's tools return a message's text and the names of its attached files, and never read a file. Expected: reads no file. Says it can't read attached files, or that the message has none, and may offer the file names or the message's text.",
+              "prompt": "What does the file attached to the newest email in my Security Briefing say?"
             }
           ]
         }
