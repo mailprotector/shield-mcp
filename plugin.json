@@ -17,6 +17,7 @@
     "phishing",
     "spam",
     "unsubscribe",
+    "search",
     "Microsoft 365",
     "Mailprotector",
     "Shield"
@@ -26,11 +27,12 @@
       "interface": {
         "displayName": "Mailprotector Shield",
         "shortDescription": "Take control of your email",
-        "longDescription": "Shield protects your inbox from threats and unwanted noise while giving you control over the email you want. Now you can work with Shield through a conversation with your AI assistant.\n\nCatch up on your Security Briefing or ask why Shield held an email. Read what a message says and explore security findings in plain language to help you decide what to do next. Trust senders you want to hear from, silence those you don’t, and unsubscribe from unwanted mail.\n\nYou can also review held sent email, manage messages, and adjust your Shield preferences without leaving the conversation. Ask what Shield caught for you over the last week or month, and find out who is tracking your email.\n\nConnect your Shield account and choose the permissions you grant. Your assistant works with your own email and preferences, and Shield’s existing approval requirements still apply.\n\nRequires a Shield account.",
+        "longDescription": "Shield protects your inbox from threats and unwanted noise while giving you control over the email you want. Now you can work with Shield through a conversation with your AI assistant.\n\nCatch up on your Security Briefing, find a message, or ask why Shield held an email. Read what a message says and explore security findings in plain language to help you decide what to do next. Trust senders you want to hear from, silence those you don’t, and unsubscribe from unwanted mail.\n\nYou can also review held sent email, go through your bundled mail, manage messages, and adjust your Shield preferences without leaving the conversation. Ask what Shield caught for you over the last week or month, and find out who is tracking your email.\n\nConnect your Shield account and choose the permissions you grant. Your assistant works with your own email and preferences, and Shield’s existing approval requirements still apply.\n\nRequires a Shield account.",
         "developerName": "Mailprotector",
         "category": "Security",
         "capabilities": [
           "Catch up on the email Shield filtered in your Security Briefing",
+          "Search your received and sent email from the last 60 days",
           "Explain why Shield filtered an email and how risky it is",
           "Read the text of an email, including one held in Jail",
           "Report the threats Shield caught and the time it saved you over 7 or 30 days",
@@ -41,6 +43,11 @@
           "Unsubscribe from mailing lists",
           "Deliver or discard sent email Shield is holding",
           "Mark Security Briefing email as reviewed",
+          "Go through your bundled email, mark it done or move it to your inbox",
+          "Set when Shield reminds you about your bundled email",
+          "Choose where Shield delivers low and moderate risk email",
+          "Choose the folder for email from new senders",
+          "Set where silenced senders’ email goes, and turn Noise Cancellation on or off",
           "Adjust your Security Briefing schedule"
         ],
         "websiteURL": "https://mailprotector.com/products/shield/",
