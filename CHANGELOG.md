@@ -5,14 +5,17 @@
 The first release of Mailprotector Shield for ChatGPT and Claude. Connect your Shield account and work with your email through a conversation with your assistant.
 
 - Catch up on your Security Briefing: the mail Shield filtered away from you in the last 30 days, and what you haven't reviewed yet.
+- Search your received and sent mail from the last 60 days: by sender or recipient, subject, words in the message, attachments, where the message is now and when it arrived.
 - Ask why Shield filtered a message. Your assistant explains X-ray's findings in plain language.
 - Read what a message says, including one Shield is holding in Jail, before you decide what to do with it.
 - Trust senders you want to hear from, and silence the ones you don't.
 - Unsubscribe from mailings you no longer want.
-- Move messages to your inbox, Junk, Jail, Archive or Trash, and mark them reviewed.
+- Move any message to your inbox, Junk, Jail, Archive or Trash, and mark Security Briefing mail reviewed.
 - Deliver or discard email you sent that Shield is holding.
+- Go through the mail waiting in your Bundler: mark it done, put it back, or move it to your inbox. Set when Shield reminds you about it. Bundler is part of Shield Pro.
 - See what Shield caught for you over the last 7 or 30 days: threats by risk level, the time that saved you, and mail from senders you trusted or silenced.
 - Find out who is tracking your email: the trackers Shield removed and the senders who used them.
+- See and change your Shield preferences: where low and moderate risk mail is delivered, the folder for mail from new senders, where silenced senders' mail goes, Noise Cancellation, your time zone and more.
 - See and change your Security Briefing preferences, such as when your notifications arrive.
 
 When you connect, you choose which permissions to grant. Your assistant works only with your own email and preferences in Shield.
