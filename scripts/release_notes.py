@@ -32,7 +32,7 @@ def section(version):
 
 
 def main():
-    version = json.loads((ROOT / 'plugin.json').read_text(encoding='utf-8'))['version']
+    version = json.loads((ROOT / 'chatgpt/plugin.json').read_text(encoding='utf-8'))['version']
     notes = section(version)
     if not notes:
         print(f'{CHANGELOG}: no notes for version {version}', file=sys.stderr)
