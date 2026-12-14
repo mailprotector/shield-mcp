@@ -16,7 +16,7 @@ plugin does, the tools it uses, the permissions it asks for and the data the ass
 | `claude/.claude-plugin/icon.png` | The icon. ChatGPT's zip includes it as `assets/icon.png` and `assets/logo.png` |
 | `claude/skills/shield/SKILL.md` | The skill, used by both assistants |
 | `claude/README.md`, `claude/LICENSE` | The README and license in both packages |
-| `plugin.json`, `mcp.json` | ChatGPT's plugin manifest and MCP server config |
+| `chatgpt/plugin.json`, `chatgpt/mcp.json` | ChatGPT's plugin manifest and MCP server config. The rest of ChatGPT's zip comes from `claude/` |
 | `scripts/check.py` | Checks these files against what the two directories accept |
 | `scripts/build_zip.py` | Builds the zip that is uploaded to ChatGPT's directory |
 | `scripts/release_notes.py` | Prints a version's section of `CHANGELOG.md` for the GitHub Release description |

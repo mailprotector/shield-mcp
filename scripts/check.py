@@ -7,7 +7,7 @@ listing field filled in, every referenced image present, the tag matching the ve
 CHANGELOG.md having notes for that version.
 
 Claude's plugin is the claude/ folder. ChatGPT's is the zip that build_zip.py makes from the two
-files at the top of the repository and from files in claude/.
+files in chatgpt/ and from files in claude/.
 
 Standard library only, so it runs on a GitHub-hosted runner and on a laptop with no install.
 """
@@ -38,8 +38,8 @@ CLAUDE_FILE_SUFFIXES = {'.md', '.txt', '.json', '.yaml', '.yml', '.png', '.jpg',
 CLAUDE_FILE_NAMES = {'LICENSE'}
 # The README both packages use. It is kept in Claude's folder and copied into ChatGPT's zip.
 README = f'{CLAUDE_FOLDER}/README.md'
-OPENAI_MANIFEST = 'plugin.json'
-OPENAI_MCP = 'mcp.json'
+OPENAI_MANIFEST = 'chatgpt/plugin.json'
+OPENAI_MCP = 'chatgpt/mcp.json'
 
 NAME = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$')
 SEMVER = re.compile(r'^\d+\.\d+\.\d+$')

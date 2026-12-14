@@ -2,7 +2,7 @@
 """Builds the zip that is uploaded to ChatGPT's plugin directory, and its checksum, in dist/.
 
 The Release workflow runs it after `check.py --release` passes. The zip holds ChatGPT's manifest
-and MCP config, the skills, the images, the README and the LICENSE.
+and MCP config from chatgpt/, and the skills, the images, the README and the LICENSE.
 
 Claude's directory reads the claude/ folder as it is and accepts nothing from outside it, so every
 file the two packages have in common is kept there, and this script copies it into the zip under
@@ -21,8 +21,8 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parent.parent
 # Name in the zip: the file in the repository it is read from.
 FILES = {
-    'plugin.json': 'plugin.json',
-    'mcp.json': 'mcp.json',
+    'plugin.json': 'chatgpt/plugin.json',
+    'mcp.json': 'chatgpt/mcp.json',
     'README.md': 'claude/README.md',
     'LICENSE': 'claude/LICENSE',
     'assets/icon.png': 'claude/.claude-plugin/icon.png',
@@ -47,7 +47,7 @@ def members():
 
 
 def main():
-    manifest = json.loads((ROOT / 'plugin.json').read_text(encoding='utf-8'))
+    manifest = json.loads((ROOT / FILES['plugin.json']).read_text(encoding='utf-8'))
     dist = ROOT / 'dist'
     dist.mkdir(exist_ok=True)
     archive = dist / f'{manifest["name"]}-plugin-{manifest["version"]}.zip'
