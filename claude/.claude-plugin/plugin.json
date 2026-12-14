@@ -22,7 +22,7 @@
     "Mailprotector",
     "Shield"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://public.3.basecamp.com/p/w3H6gKEVoZit6hLX6abt375A",
   "supportUrl": "https://support.mailprotector.com/hc/en-us",
   "privacyPolicyUrl": "https://mailprotector.com/privacy/",
