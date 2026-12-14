@@ -3,7 +3,8 @@
 
 The Check workflow runs it on every pull request. The Release workflow runs it with --release,
 which adds the checks a package must pass before it is uploaded: nothing left as TODO, every
-listing field filled in, every referenced image present, and the tag matching the version.
+listing field filled in, every referenced image present, the tag matching the version, and
+CHANGELOG.md having notes for that version.
 
 Standard library only, so it runs on a GitHub-hosted runner and on a laptop with no install.
 """
@@ -14,6 +15,10 @@ import re
 import struct
 import sys
 from pathlib import Path
+
+# `python3 -I` leaves the script's own folder off the import path.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from release_notes import CHANGELOG, section as changelog_section
 
 ROOT = Path(__file__).resolve().parent.parent
 CLAUDE_MANIFEST = '.claude-plugin/plugin.json'
@@ -298,6 +303,11 @@ def check_release(claude, openai, interface, tag):
             check_image(OPENAI_MANIFEST, field, interface[field])
     if not (ROOT / 'LICENSE').is_file():
         fail('LICENSE: missing, and Claude\'s directory refuses a plugin without one')
+    notes = changelog_section(str(version))
+    if notes is None:
+        fail(f'{CHANGELOG}: no "## {version}" section, and the release\'s description is read from it')
+    elif not notes:
+        fail(f'{CHANGELOG}: the "## {version}" section is empty, and the release\'s description is read from it')
 
 
 def main():

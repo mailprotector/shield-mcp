@@ -129,13 +129,15 @@ https://mailprotector.com/products/shield/
 | `assets/` | The icon and logo shown in the two directories |
 | `scripts/check.py` | Checks these files against what the two directories accept |
 | `scripts/build_zip.py` | Builds the zip that is uploaded to ChatGPT's directory |
-| `CHANGELOG.md` | What changed in each version; the portals' release notes come from it |
+| `scripts/release_notes.py` | Prints a version's section of `CHANGELOG.md` for the GitHub Release description |
+| `CHANGELOG.md` | What changed in each version; the portals' release notes and the GitHub Release description come from it |
 
 Every pull request runs `python3 scripts/check.py`. A version tag such as `v1.0.0` runs
 `python3 scripts/check.py --release`, builds the zip and attaches it to a GitHub Release with its
-SHA-256 checksum. A release candidate tag such as `v1.0.0-rc.1` does the same as a pre-release,
-and reports listing fields that are not filled in yet as warnings instead of failing. Both scripts
-need only Python 3 and run the same way on your own computer.
+SHA-256 checksum. The release's description is that version's section of `CHANGELOG.md`, and the
+check fails when the version has none. A release candidate tag such as `v1.0.0-rc.1` does the
+same as a pre-release, and reports listing fields that are not filled in yet as warnings instead
+of failing. The scripts need only Python 3 and run the same way on your own computer.
 
 ## Support
 
