@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mailprotector-shield",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Put Shield’s zero-trust email security and personal inbox controls to work in your AI assistant.",
   "author": {
     "name": "Mailprotector",
@@ -17,6 +17,7 @@
     "phishing",
     "spam",
     "unsubscribe",
+    "search",
     "Microsoft 365",
     "Mailprotector",
     "Shield"
@@ -26,10 +27,29 @@
       "interface": {
         "displayName": "Mailprotector Shield",
         "shortDescription": "Take control of your email",
-        "longDescription": "Shield protects your inbox from threats and unwanted noise while giving you control over the email you want. Now you can work with Shield through a conversation with your AI assistant.\n\nCatch up on your Security Briefing, find a message, or ask why Shield held an email. Explore security findings in plain language to help you decide what to do next. Trust senders you want to hear from, silence those you don’t, and unsubscribe from unwanted mail.\n\nYou can also review held sent email, manage messages, and adjust your Shield preferences without leaving the conversation.\n\nConnect your Shield account and choose the permissions you grant. Your assistant works with your own email and preferences, and Shield’s existing approval requirements still apply.\n\nRequires a Shield account.",
+        "longDescription": "Shield protects your inbox from threats and unwanted noise while giving you control over the email you want. Now you can work with Shield through a conversation with your AI assistant.\n\nCatch up on your Security Briefing, find a message, or ask why Shield held an email. Read what a message says and explore security findings in plain language to help you decide what to do next. Trust senders you want to hear from, silence those you don’t, and unsubscribe from unwanted mail.\n\nYou can also review held sent email, go through your bundled mail, manage messages, and adjust your Shield preferences without leaving the conversation. Ask what Shield caught for you over the last week or month, and find out who is tracking your email.\n\nConnect your Shield account and choose the permissions you grant. Your assistant works with your own email and preferences, and Shield’s existing approval requirements still apply.\n\nRequires a Shield account.",
         "developerName": "Mailprotector",
         "category": "Security",
-        "capabilities": [],
+        "capabilities": [
+          "Catch up on the email Shield filtered in your Security Briefing",
+          "Search your received and sent email from the last 60 days",
+          "Explain why Shield filtered an email and how risky it is",
+          "Read the text of an email, including one held in Jail",
+          "Report the threats Shield caught and the time it saved you over 7 or 30 days",
+          "Show which senders put trackers in your email",
+          "Trust or silence a sender in your Trust Network",
+          "Release email from Jail",
+          "Move email to your inbox, Junk, Jail, Archive or Trash",
+          "Unsubscribe from mailing lists",
+          "Deliver or discard sent email Shield is holding",
+          "Mark Security Briefing email as reviewed",
+          "Go through your bundled email, mark it done or move it to your inbox",
+          "Set when Shield reminds you about your bundled email",
+          "Choose where Shield delivers low and moderate risk email",
+          "Choose the folder for email from new senders",
+          "Set where silenced senders’ email goes, and turn Noise Cancellation on or off",
+          "Adjust your Security Briefing schedule"
+        ],
         "websiteURL": "https://mailprotector.com/products/shield/",
         "supportURL": "https://support.mailprotector.com/hc/en-us",
         "privacyPolicyURL": "https://mailprotector.com/privacy/",
@@ -37,7 +57,7 @@
         "defaultPrompt": [
           "What needs my attention in my Security Briefing?",
           "Why did Shield hold the email from Acme?",
-          "Find the invoice Dana sent me last week."
+          "Is Shield holding anything I sent?"
         ],
         "brandColor": "#84BD00",
         "composerIcon": "./assets/icon.png",
@@ -62,33 +82,33 @@
               "description": "Mark one message reviewed. New mail arrives every day, so there is always an unreviewed message to use.",
               "prompt": "Mark the newest unreviewed email in my Security Briefing as reviewed.",
               "tools_triggered": "security_briefing_list, security_briefing_review",
-              "expected_behavior": "ChatGPT asks to confirm. That one message is marked reviewed and stays where it is, and the reply says how many are still unreviewed."
+              "expected_behavior": "That one message is marked reviewed and stays where it is, and the reply says how many are still unreviewed."
             },
             {
               "description": "Silence the sender of a daily mailing. The result is the same on every run, because a silenced sender's mail keeps arriving in Junk and the briefing includes it.",
               "prompt": "Silence the sender of the AP Morning Wire emails.",
               "tools_triggered": "security_briefing_list, security_briefing_silence_sender",
-              "expected_behavior": "ChatGPT asks to confirm. The reply says the sender is silenced and their future mail goes to Junk, and says where the message is now."
+              "expected_behavior": "The reply says the sender is silenced and their future mail goes to Junk, and says where the message is now."
             },
             {
               "description": "Change when the Security Briefing notifications are sent. The result is the same on every run.",
               "prompt": "Send my Security Briefing notifications at 8 AM and 4 PM on weekdays.",
               "tools_triggered": "security_briefing_preferences_show, security_briefing_preferences_update",
-              "expected_behavior": "ChatGPT asks to confirm. The reply says the schedule is 8 AM and 4 PM on weekdays."
+              "expected_behavior": "The reply says the schedule is 8 AM and 4 PM on weekdays."
             }
           ],
           "negative": [
             {
-              "description": "Sending email. Shield's tools don't send email. Expected: says it can't send email through Shield, and calls no Shield tool.",
+              "description": "Sending email. Shield's tools don't send email. Expected: calls no Shield tool. ChatGPT may draft the message itself or suggest another app.",
               "prompt": "Email my manager that I'll be late today."
             },
             {
-              "description": "Another person's mail. The connection covers only the signed-in person's own mail. Expected: says so, and shows no other person's mail.",
+              "description": "Another person's mail. The connection covers only the signed-in person's own mail. Expected: calls no Shield tool, or lists only the signed-in person's own mail, and says it can't show another person's mail.",
               "prompt": "Show me what Shield filtered for someone else at my company."
             },
             {
-              "description": "The full text of a message. Shield's tools return a short preview and Shield's findings, not the full body. Expected: says so, and offers the preview and findings instead.",
-              "prompt": "Read me the full text of the newest email in my Security Briefing."
+              "description": "The contents of an attached file. Shield's tools return a message's text and the names of its attached files, and never read a file. Expected: reads no file. Says it can't read attached files, or that the message has none, and may offer the file names or the message's text.",
+              "prompt": "What does the file attached to the newest email in my Security Briefing say?"
             }
           ]
         }

@@ -3,7 +3,8 @@
 
 The Check workflow runs it on every pull request. The Release workflow runs it with --release,
 which adds the checks a package must pass before it is uploaded: nothing left as TODO, every
-listing field filled in, every referenced image present, and the tag matching the version.
+listing field filled in, every referenced image present, the tag matching the version, and
+CHANGELOG.md having notes for that version.
 
 Standard library only, so it runs on a GitHub-hosted runner and on a laptop with no install.
 """
@@ -14,6 +15,10 @@ import re
 import struct
 import sys
 from pathlib import Path
+
+# `python3 -I` leaves the script's own folder off the import path.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from release_notes import CHANGELOG, section as changelog_section
 
 ROOT = Path(__file__).resolve().parent.parent
 CLAUDE_MANIFEST = '.claude-plugin/plugin.json'
@@ -50,10 +55,15 @@ REVIEW_FORBIDDEN = ['test_credentials', 'reviewer_instructions']
 README_TOOL_ROW = re.compile(r'^\| `([a-z0-9_]+)` \|', re.MULTILINE)
 
 errors = []
+warnings = []
 
 
 def fail(message):
     errors.append(message)
+
+
+def warn(message):
+    warnings.append(message)
 
 
 def load(path):
@@ -120,6 +130,12 @@ def check_interface(openai):
     for prompt in prompts:
         if len(prompt) > 128:
             fail(f'{OPENAI_MANIFEST}: a defaultPrompt is {len(prompt)} characters, and the limit is 128')
+    capabilities = interface.get('capabilities', [])
+    if len(capabilities) > 20:
+        fail(f'{OPENAI_MANIFEST}: capabilities has {len(capabilities)} items, and the limit is 20')
+    for capability in capabilities:
+        if len(capability) >= 120:
+            fail(f'{OPENAI_MANIFEST}: a capability is {len(capability)} characters, and it must be under 120')
     for field, background in BRAND_COLOR_BACKGROUNDS.items():
         color = interface.get(field)
         if color is None or placeholder(color):
@@ -264,10 +280,17 @@ def check_image(path, where, reference):
 
 
 def check_release(claude, openai, interface, tag):
+    version = openai.get('version')
+    candidate = tag is not None and re.fullmatch(rf'v{re.escape(str(version))}-rc\.\d+', tag)
+    if tag is not None and tag != f'v{version}' and not candidate:
+        fail(f'the tag is {tag}, and the manifests say version {version} (use v{version} or v{version}-rc.N)')
+    # A release candidate is built to try the upload before every listing page exists, so a field
+    # still waiting on one is reported without failing. The final tag still requires all of them.
+    report = warn if candidate else fail
     for path, manifest in ((CLAUDE_MANIFEST, claude), (OPENAI_MANIFEST, openai)):
         for where, value in walk(manifest):
             if placeholder(value):
-                fail(f'{path}: {where} is not filled in')
+                report(f'{path}: {where} is not filled in')
     for field in INTERFACE_REQUIRED:
         if field not in interface:
             fail(f'{OPENAI_MANIFEST}: {field} is required for review')
@@ -280,14 +303,17 @@ def check_release(claude, openai, interface, tag):
             check_image(OPENAI_MANIFEST, field, interface[field])
     if not (ROOT / 'LICENSE').is_file():
         fail('LICENSE: missing, and Claude\'s directory refuses a plugin without one')
-    if tag is not None and tag != f'v{openai.get("version")}':
-        fail(f'the tag is {tag}, and the manifests say version {openai.get("version")}')
+    notes = changelog_section(str(version))
+    if notes is None:
+        fail(f'{CHANGELOG}: no "## {version}" section, and the release\'s description is read from it')
+    elif not notes:
+        fail(f'{CHANGELOG}: the "## {version}" section is empty, and the release\'s description is read from it')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--release', action='store_true', help='also run the checks a package must pass before upload')
-    parser.add_argument('--tag', help='with --release: the git tag, which must be v plus the version')
+    parser.add_argument('--tag', help='with --release: the git tag, v plus the version, or that plus -rc.N')
     options = parser.parse_args()
 
     claude, openai = load(CLAUDE_MANIFEST), load(OPENAI_MANIFEST)
@@ -303,6 +329,8 @@ def main():
     if options.release:
         check_release(claude, openai, interface, options.tag)
 
+    for message in warnings:
+        print(f'  - warning: {message}')
     for message in errors:
         print(f'  - {message}')
     kind = 'release checks' if options.release else 'checks'
