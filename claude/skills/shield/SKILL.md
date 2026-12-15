@@ -205,11 +205,13 @@ sent mail. Every input narrows the search, and all of them are optional.
    - `running`: Shield is listing the links now. Ask again in a minute.
    - `completed` with `analyzing` above zero: the links are listed, and Shield is still checking
      that many of them. Ask again in a minute. An email with many links can take a few minutes.
+   - Any other `status`, such as `failed` or `skipped`: Shield's check of this email's links
+     ended without finishing, so the list can be empty or incomplete. Tell the person that.
+     Don't call `xray_links_analyze` or ask again, because neither changes it.
 
    None of these means the email has no links, or that the unchecked links are fine.
-   `xray_links_analyze` returns `started`, which is false when the links were already listed or
-   being listed, with the same `status` and `analyzing`. The links themselves always come from
-   `xray_show`.
+   `xray_links_analyze` returns `started`, which is false when the call started nothing, with
+   the same `status` and `analyzing`. The links themselves always come from `xray_show`.
 4. Ask for `timeline` to explain what happened to the email after it arrived, `files` for its
    attachments, and `headers` for delivery details.
 5. When the result has `withheld`, the email is locked in Shield and those parts were left out.
