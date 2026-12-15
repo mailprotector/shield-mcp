@@ -1,4 +1,4 @@
-# Mailprotector Shield for ChatGPT and Claude
+# Mailprotector Shield
 
 Shield protects your inbox from threats and unwanted noise while giving you control over the
 email you want. Now you can work with Shield through a conversation with your AI assistant.
@@ -16,10 +16,12 @@ own email and preferences, and Shield’s existing approval requirements still a
 
 Requires a Shield account.
 
-## Status
+## Setup
 
-In development. The plugin isn't listed in ChatGPT's or Claude's directory yet. Install steps
-will be added before the first listing.
+Add Mailprotector Shield from your assistant's plugin directory, then connect your Shield account
+when the assistant asks. Shield's sign-in page opens in your browser, and you approve the
+permissions there. The [setup guide](https://public.3.basecamp.com/p/w3H6gKEVoZit6hLX6abt375A)
+has the steps for each assistant, what to expect and how to disconnect.
 
 ## What's in the plugin
 
