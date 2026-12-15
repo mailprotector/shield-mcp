@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+The README has a setup section that links to the setup guide. What the plugin does is the same as in 1.0.0.
+
 ## 1.0.0
 
 The first release of Mailprotector Shield for ChatGPT and Claude. Connect your Shield account and work with your email through a conversation with your assistant.
