@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Ask where the links in a message go. Your assistant tells you before it has Shield check them, which is now a step of its own with a new tool, `xray_links_analyze`.
+- Reading Shield's findings on a message no longer starts that check.
+
 ## 1.0.1
 
 The README has a setup section that links to the setup guide. What the plugin does is the same as in 1.0.0.

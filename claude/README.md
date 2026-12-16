@@ -38,6 +38,7 @@ The plugin contains no Shield code and no credentials.
 - "What's in my Security Briefing?"
 - "Find the invoice Dana sent me last week."
 - "Why did Shield hold the email from Acme?"
+- "Where do the links in that email go?"
 - "What does that email actually say?"
 - "Release that one." / "Move those three to junk."
 - "Trust this sender." / "Silence them." / "Unsubscribe me."
@@ -60,6 +61,7 @@ The assistant works only on the mail and preferences of the person who connected
 | `security_briefing_list` | Lists the mail in your Security Briefing: received mail, or sent mail Shield is holding | No |
 | `spotlight_search` | Searches your received and sent mail from the last 60 days | No |
 | `xray_show` | Shows Shield's findings on one email: checks, decision, links, files, headers, timeline | No |
+| `xray_links_analyze` | Has Shield check the links in one email, so `xray_show` can show where each one goes | No, but Shield loads each of the email's links |
 | `xray_message_show` | Shows the text of one email, with each link given as its text and the host it goes to | No |
 | `overview_stats_show` | Shows your numbers for the last 7 or 30 days: threats by risk level, time saved, mail from trusted and silenced senders | No |
 | `blocked_trackers_list` | Lists the trackers Shield removed from your mail and the senders who used them | No |
@@ -83,7 +85,7 @@ The assistant works only on the mail and preferences of the person who connected
 | `preferences_update` | Changes your Shield preferences | Yes |
 
 The skill tells the assistant to say what a change will affect and wait for your yes before it
-makes one.
+makes one. It also tells the assistant to say so before it has Shield check an email's links.
 
 The Bundler tools work only when your Shield has bundling, which is part of Shield Pro.
 
@@ -93,7 +95,7 @@ When you connect, Shield shows which of these the assistant is asking for, and y
 
 | Permission | Allows |
 | --- | --- |
-| `email:read` | Listing and searching your mail, reading Shield's findings on it, and seeing your numbers and blocked trackers |
+| `email:read` | Listing and searching your mail, reading Shield's findings on it, having Shield check an email's links, and seeing your numbers and blocked trackers |
 | `email:content` | Reading the full text of an email |
 | `email:write` | Moving and releasing mail, changing senders, unsubscribing, and marking bundled mail done |
 | `preferences:read` | Reading your Shield preferences, your Security Briefing preferences and your Bundler reminder schedule |
@@ -113,9 +115,15 @@ email and, when asked for, links, file names and headers. It also receives your 
 reminder schedules, and `new_sender_folders_list` returns the names of the folders in your
 mailbox. If you approve `email:content`, the assistant can also read the text of an email, with
 each link given as its text and the host it goes to. No tool returns the contents of an attached
-file. `security_briefing_unsubscribe` makes Shield send an unsubscribe request to an address the
-sender published in the email. When Noise Cancellation is switched on, which `preferences_update`
-can do, Shield sends those requests to silenced senders on its own.
+file.
+
+Some tools make Shield contact servers outside Mailprotector. `xray_links_analyze` makes Shield
+load each link in an email from Shield's own servers, follow its redirects and look up its host,
+as Shield does when you open the email's X-ray page. `security_briefing_unsubscribe` makes Shield
+send an unsubscribe request to an address the sender published in the email. When Noise
+Cancellation is switched on, which `preferences_update` can do, Shield sends those requests to
+silenced senders on its own. Delivering held sent mail with `security_briefing_resolve_held`
+sends that mail to its recipients.
 
 Mailprotector's [privacy policy](https://mailprotector.com/privacy/) and
 [terms](https://mailprotector.com/terms/) apply. More about Shield:
