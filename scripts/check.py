@@ -18,6 +18,7 @@ import re
 import struct
 import sys
 from pathlib import Path, PurePosixPath
+from urllib.parse import urlsplit
 
 # `python3 -I` leaves the script's own folder off the import path.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -66,6 +67,10 @@ TEST_CASE_FIELDS = {'positive': ['description', 'prompt', 'tools_triggered', 'ex
 MAX_TEST_CASE_DESCRIPTION = 4000
 # OpenAI rejects a package with these. Reviewer access is entered in its dashboard.
 REVIEW_FORBIDDEN = ['test_credentials', 'reviewer_instructions']
+# OpenAI's upload refuses a server that signs in with OAuth unless its auth settings give both of
+# these, even when the server publishes them in its OAuth metadata.
+OAUTH_TYPES = {'oauth', 'mixed'}
+OAUTH_URL_FIELDS = ['authorizationUrl', 'tokenUrl']
 # The tool table in the README is the list of tools a test case may name.
 README_TOOL_ROW = re.compile(r'^\| `([a-z0-9_]+)` \|', re.MULTILINE)
 
@@ -196,6 +201,22 @@ def check_servers(claude_mcp, openai_mcp):
         keys = where.replace('[', '.').split('.')
         if 'clientSecret' in keys or ('headers' in keys and value not in ('', None)):
             fail(f'{OPENAI_MCP}: {where} must not be in the package')
+    for name, server in openai_mcp.get('mcpServers', {}).items():
+        check_oauth_urls(name, server)
+
+
+def check_oauth_urls(name, server):
+    auth = server.get('extensions', {}).get('com.openai', {}).get('auth') or {}
+    if not isinstance(auth, dict) or auth.get('type') not in OAUTH_TYPES:
+        return
+    for field in OAUTH_URL_FIELDS:
+        value = auth.get(field)
+        if not isinstance(value, str) or not value:
+            fail(f'{OPENAI_MCP}: server {name} signs in with OAuth, so its auth needs {field}')
+            continue
+        url = urlsplit(value)
+        if url.scheme != 'https' or not url.hostname or url.username or url.password or url.fragment:
+            fail(f'{OPENAI_MCP}: server {name} auth.{field} must be an https URL with no credentials or fragment')
 
 
 def readme_tools():
