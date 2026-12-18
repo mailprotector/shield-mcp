@@ -590,8 +590,9 @@ Three things to know:
 Unlocking needs a connection approved with MFA. If the tool refuses for that reason, pass on
 its instructions for reconnecting.
 
-Never unlock an email only to answer a question about it. When a tool says an email is locked,
-tell the person, and unlock it only when they ask for that.
+Unlock an email only after the person says yes to unlocking that email. When they ask about a
+locked email, such as what it says or whether it is safe, tell them it is locked and ask before
+unlocking. A yes for one email doesn't cover another.
 
 ### Deal with sent mail Shield is holding
 
