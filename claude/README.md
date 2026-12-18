@@ -7,9 +7,10 @@ Catch up on your Security Briefing, find a message, or ask why Shield held an em
 message says and explore security findings in plain language to help you decide what to do next.
 Trust senders you want to hear from, silence those you don’t, and unsubscribe from unwanted mail.
 
-You can also review held sent email, go through your bundled mail, manage messages, and adjust
-your Shield preferences without leaving the conversation. Ask what Shield caught for you over the
-last week or month, and find out who is tracking your email.
+You can also review held sent email, go through your bundled mail, manage messages and contacts,
+and adjust your Shield preferences and risk levels without leaving the conversation. With Shield
+Pro, look after your VIP Pass and burner addresses, and lock sensitive email in your Lockbox. Ask
+what Shield caught for you over the last week or month, and find out who is tracking your email.
 
 Connect your Shield account and choose the permissions you grant. Your assistant works with your
 own email and preferences, and Shield’s existing approval requirements still apply.
@@ -42,6 +43,7 @@ The plugin contains no Shield code and no credentials.
 - "What does that email actually say?"
 - "Release that one." / "Move those three to junk."
 - "Trust this sender." / "Silence them." / "Unsubscribe me."
+- "Who have I silenced?" / "Send Acme's mail to Junk from now on."
 - "Is Shield holding anything I sent?"
 - "What's waiting in my Bundler?" / "Mark those done."
 - "Remind me about bundled mail at 9 on weekdays."
@@ -50,6 +52,10 @@ The plugin contains no Shield code and no credentials.
 - "Where does Shield deliver moderate risk mail?" / "Send it to Junk."
 - "Deliver mail from new senders to my Screening folder."
 - "Send my briefing notifications at 8 and 4 on weekdays."
+- "How risky does Shield rate bulk mail?" / "Set it to low."
+- "What's my VIP Pass address?"
+- "Make me a burner address for this shop." / "Burn the one I gave that newsletter."
+- "Lock that email." / "Unlock it."
 
 ## What the assistant can do
 
@@ -70,6 +76,13 @@ The assistant works only on the mail and preferences of the person who connected
 | `security_briefing_preferences_show` | Shows your Security Briefing preferences | No |
 | `preferences_show` | Shows your Shield preferences, such as where risky mail and mail from new senders is delivered | No |
 | `new_sender_folders_list` | Lists the folders in your mailbox that mail from new senders can be delivered to | No |
+| `contacts_list` | Lists your contacts: the senders you have trusted or silenced | No |
+| `contacts_show` | Shows one contact: its addresses, whether it is trusted or silenced, and where its mail goes | No |
+| `risk_levels_show` | Shows your risk levels: how risky Shield rates each thing its checks can find in an email | No |
+| `vip_pass_show` | Shows your VIP Pass address | No |
+| `burners_list` | Lists your burner addresses | No |
+| `burners_show` | Shows one burner address: where its mail goes, when it expires and how much it has been used | No |
+| `lockbox_list` | Lists the emails locked in your Lockbox | No |
 | `security_briefing_review` | Marks emails in the briefing reviewed | Yes |
 | `security_briefing_move` | Moves emails in the briefing, or releases them from Jail. Some moves also trust or silence the sender | Yes |
 | `spotlight_move` | Moves any of your emails, or releases them from Jail, and leaves the sender as they were | Yes |
@@ -83,11 +96,23 @@ The assistant works only on the mail and preferences of the person who connected
 | `bundler_schedule_update` | Changes when Shield reminds you about your bundled mail | Yes |
 | `security_briefing_preferences_update` | Changes your Security Briefing preferences | Yes |
 | `preferences_update` | Changes your Shield preferences | Yes |
+| `contacts_designate` | Trusts or silences one of your contacts by choosing where their mail goes | Yes |
+| `contacts_remove` | Removes a contact, so Shield treats the sender as new again | Yes |
+| `risk_levels_update` | Changes your risk levels, or one contact's | Yes |
+| `risk_levels_reset` | Puts your risk levels, or one contact's, back to Shield's defaults | Yes |
+| `vip_pass_update` | Changes your VIP Pass address. Shield keeps the old one as a burner address that sends mail to Trash | Yes |
+| `burners_create` | Makes a new burner address | Yes |
+| `burners_update` | Changes a burner address: the address itself, its nickname, where its mail goes or when it expires | Yes |
+| `burners_burn` | Burns a burner address, so mail sent to it no longer reaches you | Yes, and it can't be undone |
+| `lockbox_lock` | Locks an email in your Lockbox, which takes its content out of your mailbox | Yes |
+| `lockbox_unlock` | Unlocks an email for 4 hours, or for good when you ask, which puts its content back in your mailbox | Yes |
 
 The skill tells the assistant to say what a change will affect and wait for your yes before it
 makes one. It also tells the assistant to say so before it has Shield check an email's links.
 
-The Bundler tools work only when your Shield has bundling, which is part of Shield Pro.
+The Bundler tools work only when your Shield has bundling, which is part of Shield Pro. The VIP
+Pass, burner address and Lockbox tools need Shield Pro too. Which risk levels you can change
+depends on the experience level your administrator has given you.
 
 ## Permissions
 
@@ -95,14 +120,26 @@ When you connect, Shield shows which of these the assistant is asking for, and y
 
 | Permission | Allows |
 | --- | --- |
-| `email:read` | Listing and searching your mail, reading Shield's findings on it, having Shield check an email's links, and seeing your numbers and blocked trackers |
+| `email:read` | Listing and searching your mail, reading Shield's findings on it, having Shield check an email's links, seeing your numbers and blocked trackers, and listing the emails in your Lockbox |
 | `email:content` | Reading the full text of an email |
-| `email:write` | Moving and releasing mail, changing senders, unsubscribing, and marking bundled mail done |
-| `preferences:read` | Reading your Shield preferences, your Security Briefing preferences and your Bundler reminder schedule |
+| `email:write` | Moving and releasing mail, changing senders, unsubscribing, marking bundled mail done, and locking or unlocking an email |
+| `preferences:read` | Reading your Shield preferences, your risk levels, your Security Briefing preferences and your Bundler reminder schedule |
 | `preferences:write` | Changing them, and listing the mailbox folders that mail from new senders can be delivered to |
+| `contacts:read` | Seeing your contacts and whether you trust or silence them. Reading or changing one contact's risk levels needs it too |
+| `contacts:write` | Trusting, silencing or removing your contacts |
+| `addresses:read` | Seeing your VIP Pass and burner addresses |
+| `addresses:write` | Changing your VIP Pass address, and creating, changing or burning your burner addresses |
 
-Delivering held sent mail also needs a connection you approved with MFA. Releasing a high-risk
-email from Jail can need an administrator's approval, as it does in Shield.
+Shield offers `addresses:read` and `addresses:write` only when you have Shield Pro. If you get
+Shield Pro after you connect, connect again to use the VIP Pass and burner address tools.
+
+Delivering held sent mail and unlocking an email also need a connection you approved with MFA.
+Releasing a high-risk email from Jail can need an administrator's approval, as it does in
+Shield.
+
+A connection you approved before a permission existed doesn't have that permission. In Claude,
+reconnect Shield and approve the new list. ChatGPT asks again for the permissions it had when
+you added Shield, so there you remove Shield and add it again.
 
 You can disconnect an assistant at any time under Connected apps on the Security page in Shield.
 
@@ -111,11 +148,14 @@ You can disconnect an assistant at any time under Connected apps on the Security
 The plugin sends requests only to `https://mcp.shield.security`. The assistant receives what the
 tools return about your own mail: senders, recipients, subjects, a preview of each email,
 Shield's findings, counts of what Shield did with your mail, the summary Shield wrote of a bundled
-email and, when asked for, links, file names and headers. It also receives your preferences and
-reminder schedules, and `new_sender_folders_list` returns the names of the folders in your
-mailbox. If you approve `email:content`, the assistant can also read the text of an email, with
-each link given as its text and the host it goes to. No tool returns the contents of an attached
-file.
+email and, when asked for, links, file names and headers. It also receives your preferences,
+risk levels and reminder schedules, your contacts, and your VIP Pass and burner addresses, and
+`new_sender_folders_list` returns the names of the folders in your mailbox. If you approve
+`email:content`, the assistant can also read the text of an email, with each link given as its
+text and the host it goes to. No tool returns the contents of an attached file.
+
+For an email locked in your Lockbox, the tools return its sender, subject and dates, and leave
+out its preview, text, links and files until it is unlocked.
 
 Some tools make Shield contact servers outside Mailprotector. `xray_links_analyze` makes Shield
 load each link in an email from Shield's own servers, follow its redirects and look up its host,

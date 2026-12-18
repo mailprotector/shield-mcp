@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+- See your contacts, the senders you have trusted or silenced. Change where a contact's mail goes, or remove one.
+- See your risk levels, which set how risky Shield rates each thing it finds in a message, and change or reset them. Which ones you can change depends on the experience level your administrator has given you.
+- With Shield Pro: see or change your VIP Pass address, and create, change or burn burner addresses.
+- With Shield Pro: lock a message in your Lockbox, or unlock one. Unlocking is for 4 hours unless you ask for permanent, and it needs a connection you approved with MFA.
+- Four new permissions cover contacts, and VIP Pass and burner addresses. To approve them on a connection you already have, reconnect Shield in Claude. In ChatGPT, remove Shield and add it again.
+
 ## 1.0.2
 
 - Ask where the links in a message go. Your assistant tells you before it has Shield check them, which is now a step of its own with a new tool, `xray_links_analyze`.
