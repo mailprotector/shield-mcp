@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- ChatGPT's connection file now states Shield's two sign-in addresses, which ChatGPT's plugin upload requires. Nothing changes in how the plugin works.
+
 ## 1.1.0
 
 - See your contacts, the senders you have trusted or silenced. Change where a contact's mail goes, or remove one.
