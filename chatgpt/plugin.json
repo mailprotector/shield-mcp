@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mailprotector-shield",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Put Shield’s zero-trust email security and personal inbox controls to work in your AI assistant.",
   "author": {
     "name": "Mailprotector",
@@ -27,7 +27,7 @@
       "interface": {
         "displayName": "Mailprotector Shield",
         "shortDescription": "Take control of your email",
-        "longDescription": "Shield protects your inbox from threats and unwanted noise while giving you control over the email you want. Now you can work with Shield through a conversation with your AI assistant.\n\nCatch up on your Security Briefing, find a message, or ask why Shield held an email. Read what a message says and explore security findings in plain language to help you decide what to do next. Trust senders you want to hear from, silence those you don’t, and unsubscribe from unwanted mail.\n\nYou can also review held sent email, go through your bundled mail, manage messages, and adjust your Shield preferences without leaving the conversation. Ask what Shield caught for you over the last week or month, and find out who is tracking your email.\n\nConnect your Shield account and choose the permissions you grant. Your assistant works with your own email and preferences, and Shield’s existing approval requirements still apply.\n\nRequires a Shield account.",
+        "longDescription": "Shield protects your inbox from threats and unwanted noise while giving you control over the email you want. Now you can work with Shield through a conversation with your AI assistant.\n\nCatch up on your Security Briefing, find a message, or ask why Shield held an email. Read what a message says and explore security findings in plain language to help you decide what to do next. Trust senders you want to hear from, silence those you don’t, and unsubscribe from unwanted mail.\n\nYou can also review held sent email, go through your bundled mail, manage messages and contacts, and adjust your Shield preferences and risk levels without leaving the conversation. With Shield Pro, look after your VIP Pass and burner addresses, and lock sensitive email in your Lockbox. Ask what Shield caught for you over the last week or month, and find out who is tracking your email.\n\nConnect your Shield account and choose the permissions you grant. Your assistant works with your own email and preferences, and Shield’s existing approval requirements still apply.\n\nRequires a Shield account.",
         "developerName": "Mailprotector",
         "category": "Security",
         "capabilities": [
@@ -38,15 +38,17 @@
           "Report the threats Shield caught and the time it saved you over 7 or 30 days",
           "Show which senders put trackers in your email",
           "Trust or silence a sender in your Trust Network",
-          "Release email from Jail",
-          "Move email to your inbox, Junk, Jail, Archive or Trash",
+          "See your contacts, change where a contact’s email goes, or remove one",
+          "Move email to your inbox, Junk, Jail, Archive or Trash, or release it from Jail",
           "Unsubscribe from mailing lists",
           "Deliver or discard sent email Shield is holding",
           "Mark Security Briefing email as reviewed",
           "Go through your bundled email, mark it done or move it to your inbox",
           "Set when Shield reminds you about your bundled email",
-          "Choose where Shield delivers low and moderate risk email",
-          "Choose the folder for email from new senders",
+          "Choose where Shield delivers low and moderate risk email and email from new senders",
+          "See, change or reset your risk levels: how risky Shield rates what it finds in an email",
+          "See or change your VIP Pass address, and create, change or burn burner addresses (Shield Pro)",
+          "Lock sensitive email in your Lockbox, or unlock it (Shield Pro)",
           "Set where silenced senders’ email goes, and turn Noise Cancellation on or off",
           "Adjust your Security Briefing schedule"
         ],

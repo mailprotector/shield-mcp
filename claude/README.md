@@ -7,9 +7,10 @@ Catch up on your Security Briefing, find a message, or ask why Shield held an em
 message says and explore security findings in plain language to help you decide what to do next.
 Trust senders you want to hear from, silence those you don’t, and unsubscribe from unwanted mail.
 
-You can also review held sent email, go through your bundled mail, manage messages, and adjust
-your Shield preferences without leaving the conversation. Ask what Shield caught for you over the
-last week or month, and find out who is tracking your email.
+You can also review held sent email, go through your bundled mail, manage messages and contacts,
+and adjust your Shield preferences and risk levels without leaving the conversation. With Shield
+Pro, look after your VIP Pass and burner addresses, and lock sensitive email in your Lockbox. Ask
+what Shield caught for you over the last week or month, and find out who is tracking your email.
 
 Connect your Shield account and choose the permissions you grant. Your assistant works with your
 own email and preferences, and Shield’s existing approval requirements still apply.
