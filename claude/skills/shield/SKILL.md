@@ -1,6 +1,6 @@
 ---
 name: shield
-description: Work with a person's email security in Shield by Mailprotector. Use when they ask to find or search for an email, what Shield filtered, held or jailed, what is in their Security Briefing, why an email was held or whether it is safe, where the links in an email go, what an email says, to release an email from Jail or move one, to trust, silence or unsubscribe from a sender, to see or change their contacts (the senders they have trusted or silenced), to deliver or unsend mail Shield is holding, to go through their bundled mail or change their Bundler reminders, how much Shield has done for them lately, who is tracking their email, or to see or change their Shield preferences, such as where risky mail and new senders' mail goes, their risk levels (how risky Shield rates each thing it finds in an email), or their Security Briefing preferences and notifications.
+description: Work with a person's email security in Shield by Mailprotector. Use when they ask to find or search for an email, what Shield filtered, held or jailed, what is in their Security Briefing, why an email was held or whether it is safe, where the links in an email go, what an email says, to release an email from Jail or move one, to trust, silence or unsubscribe from a sender, to see or change their contacts (the senders they have trusted or silenced), to deliver or unsend mail Shield is holding, to see or change their VIP Pass address or burner addresses, to lock or unlock a message in their Lockbox, to go through their bundled mail or change their Bundler reminders, how much Shield has done for them lately, who is tracking their email, or to see or change their Shield preferences, such as where risky mail and new senders' mail goes, their risk levels (how risky Shield rates each thing it finds in an email), or their Security Briefing preferences and notifications.
 ---
 
 # Shield
@@ -56,7 +56,7 @@ levels of their own, and a contact can have its own too.
 **Experience level.** `beginner`, `intermediate` or `expert`, set by the person's administrator.
 It limits which risk levels the person can change: a beginner can only view them, an
 intermediate person can change the ordinary checks, and an expert can also change the dangerous
-results, such as a virus or phishing.
+results, such as a virus or phishing. `profile_show` gives it as `experience_level`.
 
 **Security Briefing.** The place a person checks Shield's work. Its received side lists the mail
 Shield kept out of the inbox over the last 30 days, plus mail from senders the person hasn't
@@ -97,22 +97,40 @@ sender on its own when their mail arrives.
 **HUD.** The Heads Up Display Shield puts at the top of each email, with the email's risk level
 and what Shield found.
 
+**Shield Pro.** A plan that adds the Bundler's reminders, VIP Pass, burner addresses and
+Lockbox. `shield_pro` in `profile_show` says whether the person has it.
+
+**VIP Pass.** An extra address for the person's mailbox that they give to people they trust.
+Shield trusts mail sent to it for inbox delivery, whoever sends it.
+
+**Burner address.** An extra address for the person's mailbox that they give out in place of
+their real one, such as to a shop or a sign-up form. Each burner has its own designation, the
+place mail sent to it goes, and can have a nickname and an expiry. Burning a burner gives the
+address up for good.
+
+**Lockbox.** Keeps a sensitive email's content out of the mailbox. Shield puts a placeholder in
+the mailbox in the email's place and keeps the content itself until the email is unlocked.
+While an email is locked, the tools give its sender, subject and dates, and leave out its
+preview, text, links and files.
+
 ## Before changing anything
 
 Read-only tools (`profile_show`, `spotlight_search`, `security_briefing_list`,
 `security_briefing_preferences_show`, `preferences_show`, `new_sender_folders_list`, `xray_show`,
 `xray_message_show`, `overview_stats_show`, `blocked_trackers_list`, `bundler_messages_list`,
-`bundler_schedule_show`, `contacts_list`, `contacts_show`, `risk_levels_show`) can be called
-whenever they help answer the person.
+`bundler_schedule_show`, `contacts_list`, `contacts_show`, `risk_levels_show`, `vip_pass_show`,
+`burners_list`, `burners_show`, `lockbox_list`) can be called whenever they help answer the
+person.
 
 `xray_links_analyze` changes nothing in the person's mail, senders or preferences. It makes
 Shield load every link in one email from Shield's own servers, as Shield does when the person
 opens that email's X-ray page. Call it when the person asks about an email's links or where one
 goes, and say first that Shield will check that email's links.
 
-Every other tool changes the person's mail, their senders, their preferences or their Bundler
-reminders. Before calling one, tell the person which emails, senders or settings it will affect
-and what will happen, and wait for their yes. This matters most for:
+Every other tool changes the person's mail, their senders, their preferences, their Bundler
+reminders or their extra addresses. Before calling one, tell the person which emails, senders,
+settings or addresses it will affect and what will happen, and wait for their yes. This matters
+most for:
 
 - releasing mail from Jail, and trusting a sender or a contact, because both let mail through
   that Shield stopped;
@@ -123,7 +141,13 @@ and what will happen, and wait for their yes. This matters most for:
 - switching off the HUD's security details, because that takes the risk level and what Shield
   found off the top of each email;
 - switching Noise Cancellation on, because Shield then sends unsubscribe requests to silenced
-  senders on its own as their mail arrives, and those can't be taken back.
+  senders on its own as their mail arrives, and those can't be taken back;
+- unlocking an email, because its content goes back into the mailbox, where anyone who can open
+  the mailbox can read it;
+- burning a burner address, because it can't be undone and mail sent to the address stops
+  reaching the person;
+- changing a VIP Pass or burner address, because mail sent to the old address is no longer
+  handled as before.
 
 Mark mail reviewed only after the person has seen it in the conversation, or asked for it to be
 marked.
@@ -204,7 +228,7 @@ sent mail. Every input narrows the search, and all of them are optional.
    total, and narrow the search or its dates to reach older mail.
 4. Each email has its `id`, when it arrived, its `direction`, sender, recipients, subject, a
    preview, its `location` and its `risk_level`. The preview is null for a locked email until
-   the person unlocks it in Shield. The search has no filter for risk level, so to find risky
+   it is unlocked (see "Lock or unlock an email"). The search has no filter for risk level, so to find risky
    mail, search and then read `risk_level` on each email.
 5. The `id` works with `xray_show`, `xray_message_show` and `spotlight_move`. The Security
    Briefing tools take it only when the email is also in the briefing.
@@ -231,9 +255,9 @@ sent mail. Every input narrows the search, and all of them are optional.
    the same `status` and `analyzing`. The links themselves always come from `xray_show`.
 4. Ask for `timeline` to explain what happened to the email after it arrived, `files` for its
    attachments, and `headers` for delivery details.
-5. When the result has `withheld`, the email is locked in Shield and those parts were left out.
-   Tell the person which parts are missing and that unlocking the email is done in Shield.
-   `xray_links_analyze` refuses a locked email until then.
+5. When the result has `withheld`, the email is locked and those parts were left out. Tell the
+   person which parts are missing, and ask whether they want the email unlocked (see "Lock or
+   unlock an email"). `xray_links_analyze` refuses a locked email until then.
 
 Shield's findings are evidence. When the person asks "is this safe?", say what Shield found and
 how risky it rated the email, and leave the decision to release it with them.
@@ -256,8 +280,9 @@ how risky it rated the email, and leave the decision to release it with them.
    length. Tell the person the rest wasn't read.
 5. Attached files aren't read. `xray_show` with `files` lists their names.
 
-A locked email isn't shown until the person unlocks it in Shield, and an encrypted one can't be
-read. Pass on the tool's reason.
+A locked email isn't shown until it is unlocked, and an encrypted one can't be read. Pass on the
+tool's reason. For a locked email, ask whether the person wants it unlocked (see "Lock or unlock
+an email").
 
 When the person asks whether the email is safe, use both tools: what the email asks them to do,
 and what `xray_show` says Shield found.
@@ -476,6 +501,98 @@ shared mail service. Read `whole_domain.outcome` in the result:
   `contact_id` and tell the person what the domain's designation is.
 - `no_domain`: the contact has no address to take a domain from.
 
+### See or change the VIP Pass
+
+1. Call `vip_pass_show`. `address` is the person's VIP Pass address. It is null for a person who
+   has no VIP Pass yet. Shield makes one the first time they open the VIP Pass page, and
+   `vip_pass_update` makes one with an address they choose.
+2. When `supported` is false, the person's mailbox is managed on-premises and VIP Pass doesn't
+   work for it. It needs a mailbox that is cloud-managed in Microsoft 365, which the person's
+   administrator can switch it to. Tell the person that.
+3. To change the address, confirm the new one. `name` is the part before the @: letters,
+   digits, dots, hyphens and underscores, starting and ending with a letter or digit. `domain`
+   is one of the organization's email domains. Either one left out stays as it is. For a person
+   with no VIP Pass yet, `name` is needed.
+4. Tell the person what happens to the old address before the call: Shield keeps it as a burner
+   address with the nickname "Archived VIP Pass" that sends mail to Trash. People who still
+   write to the old address have their mail go to Trash from then on.
+5. Call `vip_pass_update`. `previous_address` is the old address, and `archived_burner_id` is
+   the `id` of its burner, which `burners_update` takes to send that mail somewhere else and
+   `burners_burn` takes to burn it. `changed` is false when the VIP Pass already had this
+   address.
+
+### Work with burner addresses
+
+1. Call `burners_list`. It lists the person's burners 10 to a page, and `total` is how many
+   match. `filter` is `active` (the default: burners that haven't expired), `expired`,
+   `trusted`, `silenced` or `all`. `query` finds burners whose address or nickname contains it.
+   Each burner has its `id`, `address`, `nickname`, `standing`, `designation`, `expires_at`
+   (null for never), `expired`, `times_used`, how many emails have come to it, and
+   `last_used_at`. `burners_show` takes the `id` and adds `created_at`. Burned addresses aren't
+   listed or found.
+2. For the mail sent to a burner, call `spotlight_search` with the burner's address as `to`.
+3. To make a burner, call `burners_create`. Shield picks a random address at the person's
+   domain. `nickname`, `designation` and `expires_at` are optional: left out, the burner has no
+   nickname, its mail goes to `inbox`, and it never expires. Every call makes another burner,
+   so call it once for each burner the person asked for, and give them the `address` from the
+   result.
+4. To change a burner, confirm the change and call `burners_update` with the `id` and only what
+   changes:
+   - `nickname`: the person's own label. Null takes it away.
+   - `designation`: `inbox` or `bundled` trusts mail sent to the address, and `archive`,
+     `trash`, `junk` or `jail` silences it. It applies from now on, and mail Shield has already
+     delivered stays where it is.
+   - `expires_at`: a date such as `2027-01-31`, which is the start of that day in the person's
+     time zone, or an ISO 8601 time. It can't be before today. Null means the burner never
+     expires, and today's date expires it at once.
+   - `name` and `domain`: a new address, under the same rules as a VIP Pass address. Tell the
+     person first that the old address stops being a burner and mail sent to it may not reach
+     them.
+
+   `changed` in the result names what is different now, and `previous` has what those were.
+5. To burn a burner, name the address and its nickname to the person, tell them that burning
+   can't be undone and that mail sent to the address will no longer reach them, and wait for
+   their yes. Then call `burners_burn` with the `id`.
+
+Three things to know:
+
+- To stop a burner's mail and keep the burner, silence it with `burners_update`. Offer that
+  when the person isn't sure about burning.
+- An expired burner isn't burned. Shield stops applying its designation and filters mail sent
+  to the address like the rest of the person's mail, so that mail can still reach them.
+- When `supported` is false, the person's mailbox is managed on-premises: the burners they have
+  are still listed, but they won't receive mail, and `burners_create` refuses.
+
+### Lock or unlock an email
+
+1. Call `lockbox_list` for the person's locked emails, newest first, 10 to a page. `total` is
+   how many are locked. Each has its `id`, which `xray_show` takes, the email's date
+   (`received_at`), its sender, its subject and `locked_at`. An email that is unlocked for a
+   time isn't listed until Shield locks it again.
+2. To lock an email, tell the person what locking does: Shield replaces the email's content in
+   the mailbox with a placeholder, people using a share link for the email stop seeing its
+   content, and unlocking it later needs MFA. Then call `lockbox_lock` with the email's `id`. It
+   works on an email that is in the person's mailbox, or a sent email Shield is holding.
+   `changed` is false when the email was already locked.
+3. To unlock an email, tell the person before the call that its content goes back into the
+   mailbox, where anyone who can open the mailbox can read it, that people using a share link
+   see it again, and that Shield locks it again on its own after 4 hours. Wait for their yes.
+4. Call `lockbox_unlock` with the `id` and without `permanent`. `locks_again_at` is when Shield
+   locks the email again. Tell the person that time. After that `xray_show` and
+   `xray_message_show` give the email's content, and `xray_links_analyze` works on it.
+5. Send `permanent: true` only when the person asks for the email to stay unlocked. After a
+   4-hour unlock, you can tell them once that it can be made permanent. For an email that is
+   already unlocked for a time, `permanent: true` takes the time limit off, and
+   `locks_again_at` is then null.
+6. `changed` is false when nothing was changed: the email wasn't locked, or it was already
+   unlocked for a time and `permanent` wasn't asked for.
+
+Unlocking needs a connection approved with MFA. If the tool refuses for that reason, pass on
+its instructions for reconnecting.
+
+Never unlock an email only to answer a question about it. When a tool says an email is locked,
+tell the person, and unlock it only when they ask for that.
+
 ### Deal with sent mail Shield is holding
 
 1. Call `security_briefing_list` with `direction: "sent"`.
@@ -658,7 +775,8 @@ The time zone isn't changed here. It is `shield_app.time_zone` in `preferences_u
   reconnecting doesn't offer a permission, the assistant's Shield connection was set up before
   that permission existed, and the person has to remove Shield from the assistant and add it
   again.
-- **MFA needed.** The connection was approved without MFA. Reconnecting with MFA fixes it.
+- **MFA needed.** Delivering held sent mail and unlocking an email need a connection approved
+  with MFA, which `mfa_verified` in `profile_show` shows. Reconnecting with MFA fixes it.
 - **Not in the Security Briefing.** The `id` belongs to an email the briefing doesn't list, or to
   someone else. List the briefing again for the right `id`. An email outside the briefing can
   still be explained with `xray_show`, read with `xray_message_show` and moved with
@@ -669,6 +787,22 @@ The time zone isn't changed here. It is `shield_app.time_zone` in `preferences_u
   destination, are for people with bundling. The two Bundler schedule tools are for people with
   Shield Pro. A mailbox that isn't connected to Shield has no bundled mail and no folders to
   list. The tool says which applies.
+- **Shield Pro needed.** The VIP Pass, burner address and Lockbox tools are for people with
+  Shield Pro, and each says so when the person doesn't have it. Reconnecting doesn't change
+  that, so don't suggest it. A person who gets Shield Pro later can use the Lockbox tools at
+  once. For the VIP Pass and burner tools they have to reconnect Shield, because Shield offers
+  the two permissions for those addresses only to a person who has Shield Pro when they
+  approve the connection. In that case `profile_show` has `shield_pro` true and no
+  `addresses:read` in `scopes`.
+- **A mailbox managed on-premises.** `vip_pass_update` and `burners_create` refuse, because
+  these addresses need a mailbox that is cloud-managed in Microsoft 365. The person's
+  administrator can switch it.
+- **An address that can't be used.** `vip_pass_update` and `burners_update` refuse an address
+  that is already in use, one outside the organization's email domains, and a `name` with
+  other characters. Pass on the reason and ask the person for another address. Don't try other
+  addresses on your own.
+- **An email with no Lockbox.** The Lockbox tools work on an email that is in the person's
+  mailbox, or a sent email Shield is holding.
 - **Not at the person's experience level.** A beginner can't change or reset risk levels, and
   only an expert can change the dangerous results. The person's administrator sets the
   experience level.
