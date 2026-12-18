@@ -11,7 +11,10 @@
             "client": {
               "mode": "cimd"
             },
-            "baseScopes": ["email:read", "email:content", "email:write", "preferences:read", "preferences:write"]
+            "baseScopes": [
+              "email:read", "email:content", "email:write", "preferences:read", "preferences:write",
+              "contacts:read", "contacts:write", "addresses:read", "addresses:write"
+            ]
           }
         }
       }
