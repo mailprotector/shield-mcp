@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- ChatGPT's connection file now names Shield's MCP server as the OAuth resource, which ChatGPT's sign-in needs. Nothing changes in how the plugin works.
+
 ## 1.1.1
 
 - ChatGPT's connection file now states Shield's two sign-in addresses, which ChatGPT's plugin upload requires. Nothing changes in how the plugin works.
