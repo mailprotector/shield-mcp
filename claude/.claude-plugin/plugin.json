@@ -1,7 +1,7 @@
 {
   "name": "mailprotector-shield",
   "displayName": "Mailprotector Shield",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Put Shield’s zero-trust email security and personal inbox controls to work in your AI assistant.",
   "author": {
     "name": "Mailprotector",
