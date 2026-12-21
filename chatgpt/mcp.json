@@ -10,6 +10,7 @@
             "type": "oauth",
             "authorizationUrl": "https://shield.security/oauth/authorize",
             "tokenUrl": "https://api.shield.security/oauth/token",
+            "resource": "https://mcp.shield.security/mcp",
             "client": {
               "mode": "cimd"
             },

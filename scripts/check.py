@@ -71,6 +71,9 @@ REVIEW_FORBIDDEN = ['test_credentials', 'reviewer_instructions']
 # these, even when the server publishes them in its OAuth metadata.
 OAUTH_TYPES = {'oauth', 'mixed'}
 OAUTH_URL_FIELDS = ['authorizationUrl', 'tokenUrl']
+# ChatGPT sends the OAuth `resource` parameter only when the auth settings give it, and Shield
+# refuses a sign-in whose resource isn't its MCP server.
+OAUTH_RESOURCE_FIELD = 'resource'
 # The tool table in the README is the list of tools a test case may name.
 README_TOOL_ROW = re.compile(r'^\| `([a-z0-9_]+)` \|', re.MULTILINE)
 
@@ -209,7 +212,7 @@ def check_oauth_urls(name, server):
     auth = server.get('extensions', {}).get('com.openai', {}).get('auth') or {}
     if not isinstance(auth, dict) or auth.get('type') not in OAUTH_TYPES:
         return
-    for field in OAUTH_URL_FIELDS:
+    for field in [*OAUTH_URL_FIELDS, OAUTH_RESOURCE_FIELD]:
         value = auth.get(field)
         if not isinstance(value, str) or not value:
             fail(f'{OPENAI_MCP}: server {name} signs in with OAuth, so its auth needs {field}')
@@ -217,6 +220,9 @@ def check_oauth_urls(name, server):
         url = urlsplit(value)
         if url.scheme != 'https' or not url.hostname or url.username or url.password or url.fragment:
             fail(f'{OPENAI_MCP}: server {name} auth.{field} must be an https URL with no credentials or fragment')
+    resource = auth.get(OAUTH_RESOURCE_FIELD)
+    if resource and resource != server.get('url'):
+        fail(f'{OPENAI_MCP}: server {name} auth.{OAUTH_RESOURCE_FIELD} must be the same as its url')
 
 
 def readme_tools():
